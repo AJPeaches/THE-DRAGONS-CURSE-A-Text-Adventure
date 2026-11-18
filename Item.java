@@ -6,7 +6,7 @@ public class Item {
     public static HashMap <String, Item> ItemList = new HashMap<>();// Contains String as Key, Item as what's in map
      //variables
     private String itemName;
-    private String itemDesc;
+    //private String itemDesc;
     private boolean isHeavy = true;
     //constructor 
     public Item(String n, boolean weight){
@@ -22,7 +22,7 @@ public class Item {
         itemName = whatName;
     }
 
-    public Item getItem(String name){
+    public static Item getItem(String name){
         return ItemList.get(name);
     }
     //Super Methods
@@ -51,6 +51,6 @@ public class Item {
     }
     //Item to String: Item Name - TODO addItemDesc
     public String toString(){
-        return itemName +"\n"+ itemDesc;
+        return itemName; //+ "/n" + item desc
     }
 }

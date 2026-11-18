@@ -21,8 +21,8 @@ public class RustedKey extends Item {
                 Game.print("'Thats's not very well designed' muses Tatsuya. Grimr sighs, long suffering. 'They probably didn't want people wandering around their temple.' 'Or out.' Sigurd says, eyeing the stone door--now flush with the top of the doorway--as if it might fall back down. Falkor scoops of the piece of the broken key and wordlessly hands them to Myra. 'Thanks.'");
                 Game.location.getExit(2).setIsLocked(false);
                 usedRustedKey = true;
-                //TODO: Game.inventory.remove(RUSTEDKEY);
-                Game.takeItem("BROKENKEY");;
+                Game.removeFromInventory("RUSTEDKEY");
+                Game.addToInventory("BROKENKEY");;
             }
             }
         }

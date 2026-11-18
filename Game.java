@@ -2,6 +2,8 @@ package TextAdventure;
 
 import java.util.Scanner;
 
+import Labs.ItemTest;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -24,6 +26,7 @@ public class Game {
     //Main: runs game
     public static void main(String[] args){
         addRoomDesc();
+        //addItemDesc();
         gui = new GameGUI();
         gui.createGUI();
         print("");
@@ -167,6 +170,25 @@ public class Game {
             return inv;
     }
 
+    public static void addToInventory(String name){
+        Item i = Item.getItem(name);
+        inventory.add(i);
+    }
+
+    public static void removeFromInventory(String name){
+        Item i = Item.getItem(name);
+        inventory.remove(i);
+    }
+
+    public static Item findInventoryItem(String itemName){
+        Item item = null;
+        for (Item i : inventory){
+            if (i.getItemName().equals(itemName))
+                item = i;
+        }
+        return item;
+    }
+
     //move method
     public static void move(String d){//d = direction
         int way = -1; //placeholder array int
@@ -267,6 +289,18 @@ public class Game {
                         else
                         {
                             Game.print("You don't have "+fullCommand[1]+" in your inventory!");
+                        }
+                        break;
+                case "OPEN":
+                    if (fullCommand.length < 2){
+                            Game.print("Please input something to open.");
+                            break;
+                        }
+                    else if (findInventoryItem(fullCommand[1])!=null){//if inventory contains string name
+                            ItemTest.getItem(fullCommand[1]).open();
+                        }
+                        else if (location.hasItem(fullCommand[1])){
+                            location.getItem(fullCommand[1]).open();
                         }
                         break;
                 case "SAVE":

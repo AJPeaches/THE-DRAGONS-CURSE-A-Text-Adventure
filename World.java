@@ -28,7 +28,7 @@ public class World {
         entrance.addExit(pit, 2);//north
         entrance.addExit(crystalPuzzle, 3);//south
         entrance.addItem("PEDESTAL", new Item("PEDESTAL", true));
-        entrance.addItem("CRYSTALCASE", new Item("CRYSTALCASE", false));
+        entrance.addItem("CRYSTALCASE", new CrystalCase());
         //Crystal Puzzle
         crystalPuzzle.addExit(entrance, 2);//north
         crystalPuzzle.addExit(sealedRoom, 3);//south
@@ -53,7 +53,7 @@ public class World {
         thornHall.addExit(lily, 2);//north
         //Lily Room
         lily.addExit(thornHall, 3);//south
-        lily.addItem("RUSTEDKEY", new Item("RUSTEDKEY", false));//unlocks door to pit. 
+        lily.addItem("RUSTEDKEY", new RustedKey());//unlocks door to pit. 
         lily.setIsLocked(true);//requires fire spell to unlock
         //Altar
         altar.addExit(templeCenter, 2);//north
