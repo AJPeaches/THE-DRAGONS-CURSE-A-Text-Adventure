@@ -4,7 +4,6 @@ import java.util.Scanner;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -15,14 +14,19 @@ import java.util.HashMap;
 
 public class Game {
     public static String error = "ERROR";
-    private static Room location = World.buildWorld();
-    private static ArrayList <Item> inventory = new ArrayList<Item>();//player inventory list
+    protected static Room location = World.buildWorld();
+    protected static ArrayList <Item> inventory = new ArrayList<Item>();//player inventory list
+    protected static ArrayList <String> inputLog = new ArrayList<>();
+    protected static GameGUI gui;
     
     static Scanner input = new Scanner(System.in);
 
     //Main: runs game
     public static void main(String[] args){
-        runGame();
+        addRoomDesc();
+        gui = new GameGUI();
+        gui.createGUI();
+        print("");
     }
 
     public static void addRoomDesc(){
@@ -36,6 +40,7 @@ public class Game {
                     while (roomReader.hasNextLine()){
                         name = roomReader.nextLine();
                         desc = "";
+                        line = "";
                         while (!line.equals("#")){
                             desc += line;
                             line = roomReader.nextLine();
@@ -44,33 +49,38 @@ public class Game {
                     }
                     roomReader.close();
                 }
-                catch(FileNotFoundException exeception){
+                catch(Exception exeception){
                     Game.print(error);
                     exeception.printStackTrace();
                 }
             }
-        }
-
-    //Game print instead of system.out.println("stuff");
-    public static void print(Object obj){
-        System.out.println(obj);
     }
 
-    //Take Item
-    public static void takeItem(String name){
-        if (location.hasItem(name) == true){//Checks if location has item with inputted name
-            if (location.getItem(name).isHeavy() == false){
-                inventory.add(location.getItem(name));
-                Game.print("Myra takes the "+location.getItem(name)+"!");//
-                location.removeItem(name);
+    public static void addItemDesc(){
+            File ItemDesc = new File("ItemDescriptions.txt");
+            if (ItemDesc.exists()){
+                try {
+                    String name = "";//item name
+                    String desc = "";//item desc
+                    String line = "";//current line, there to prevent skipping lines
+                    Scanner itemReader = new Scanner(ItemDesc);
+                    while (itemReader.hasNextLine()){
+                        name = itemReader.nextLine();
+                        desc = "";
+                        line = "";
+                        while (!line.equals("#")){
+                            desc += line;
+                            line = itemReader.nextLine();
+                        }
+                        Room.RoomMap.put(name, desc);
+                    }
+                    itemReader.close();
+                }
+                catch(Exception exeception){
+                    Game.print(error);
+                    exeception.printStackTrace();
+                }
             }
-            else if (location.getItem(name).isHeavy() == true){
-                Game.print("Myra cannot lift the "+location.getItem(name)+"!");
-            }
-        }
-        else {
-            Game.print("There is nothing by that name to take!");
-        }
     }
 
     public static void saveGame(){
@@ -89,10 +99,10 @@ public class Game {
             }
         }
 
-        @SuppressWarnings("unchecked")
-        public static void loadGame(){
+    @SuppressWarnings("unchecked")
+    public static void loadGame(){
+            File saveFile = new File("save0.sav");
             try {
-                File saveFile = new File("save0.sav");
                 ObjectInputStream inStream = new ObjectInputStream(new FileInputStream(saveFile));
                 location = (Room) inStream.readObject();
                 inventory = (ArrayList <Item>) inStream.readObject();
@@ -104,6 +114,58 @@ public class Game {
                 exeception.printStackTrace();
             }
         }
+
+    //Game print instead of system.out.println("stuff");
+    public static void print(Object obj){
+        gui.updateGameText(obj.toString());
+    }
+    //Input Log is list of game reactions ie you move north, you pick up a key
+    public static String getInputLog(){
+        String inputString = "";
+        for (String s : inputLog){
+                inputString += s + "\n";
+            }
+            return inputString;
+    }
+    //Location retriever for other classes
+    public static Room getLocation(){
+        return location;
+    }
+
+    //Take Item
+    public static void takeItem(String name){
+        name = name.strip();
+        if (location.hasItem(name) == true){//Checks if location has item with inputted name
+            if (location.getItem(name).isHeavy() == false){
+                inventory.add(location.getItem(name));
+                Game.print("Myra takes the "+location.getItem(name)+"!");//
+                location.removeItem(name);
+            }
+            else if (location.getItem(name).isHeavy() == true){
+                Game.print("Myra cannot lift the "+location.getItem(name)+"!");
+            }
+        }
+        else {
+            Game.print("There is no "+name+" to take!");
+            inputLog.add("There is no "+name+" to take!");
+        }
+    }
+
+    public static String getInventory(){
+        String inv = "Inventory: ";
+            if (inventory.size() == 0){
+                inv += "Empty";
+            }
+            else {
+                for (int i = 0; i < inventory.size(); i++){
+                    inv += inventory.get(i).getItemName();//get name per index, so names in order of pick up
+                    if (i != inventory.size()-1){
+                        inv += ", ";
+                    }
+                }
+            }
+            return inv;
+    }
 
     //move method
     public static void move(String d){//d = direction
@@ -129,80 +191,101 @@ public class Game {
                 break;
             default:
                 Game.print("Please input a valid direction.");
+                inputLog.add("Please input a valid direction!");
                 return;
         }
         //End Switch case
         if (location.getExit(way) != null){
-            if (location.checkIsLocked() == false){
-                location = location.getExit(way);
-                Game.print(location);
+            if (location.getExit(way).checkIsLocked() == true){
+                Game.print("The door is locked!");
+                inputLog.add("The door is locked!");
+                return;
             }
             else {
-                Game.print("The door is locked! You cannot go that way!");
+                Game.print("Myra moves "+ d.toLowerCase()+".");
+                inputLog.add("Myra moves "+ d.toLowerCase()+".");
+                    }
+                }
+            else {
+                Game.print("Myra cannot go that way!");
+                inputLog.add("Myra cannot go "+d+"!");
+                return;
             }
-        } 
-        else {
-            Game.print("You cannot go that way!");
-        }
+                location = location.getExit(way);
+                Game.print("");
     }  
 
     //Run game method
-    public static void runGame(){
-        String choice = "n/a";
-        Game.print("Text Adventure intro");
-        Game.print(location);
-        Game.print("What should Myra do?: ");
-        Game.print("HINT: Type 'I' to open inventory");
-        while (choice != "EXIT"){
-            Game.print("Command:");
-            choice = input.nextLine().toUpperCase();
-            String [] splitChoice = choice.split(" ");
-            
-            switch(splitChoice [0]){
+    public static void runGame(String c){
+        String [] fullCommand;
+        fullCommand = c
+            .toUpperCase()
+            .replaceAll("\\b(THE|TO\\", " ")
+            .split(" ");
+        String command = fullCommand[0];
+        String itemName;
+            switch(command){
                 case "GO":
-                    move(splitChoice [1]);
+                    if (fullCommand.length < 2){
+                        Game.print("Please input a direction to move.");
+                        inputLog.add("Please input a direction to move.");
+                    }
+                    else     
+                        move(fullCommand [1]);
                     break;
-                case "EAST":
-                    move("EAST");
+
+                case "EAST", "WEST", "NORTH", "SOUTH", "UP", "DOWN":
+                    move(command);
                     break;
-                case "WEST":
-                    move("WEST");
+
+                case "TAKE", "GRAB":
+                    if (fullCommand.length < 2){
+                            Game.print("Please input an item to take.");
+                            break;
+                        }
+                    itemName = "";
+                    for (int i = 1; i < fullCommand.length; i++){
+                        itemName += fullCommand[i];
+                    }
+                    takeItem(itemName);
                     break;
-                case "NORTH":
-                    move("NORTH");
-                    break;
-                case "SOUTH":
-                    move("SOUTH");
-                    break;
-                case "UP":
-                    move("UP");
-                    break;
-                case "DOWN":
-                    move("DOWN");
-                    break;//end movement
-                case "I": //Inventory open
-                    Game.print(inventory);
-                    break;
-                case "TAKE"://take item
-                    takeItem(splitChoice [1]);
-                    break;
+
+                case "USE":
+                    if (fullCommand.length < 2){
+                            Game.print("Please input an item to use.");
+                            break;
+                        }
+                        if (inventory.size() != 0){//if inventory isn't empty 
+                            for (int i = 0; i < inventory.size(); i++){
+                                if (inventory.get(i).getItemName().equals(fullCommand[1])){//if item name is same as inputted
+                                    inventory.get(i).useItem();//use item
+                                    break;
+                                }
+                            }
+                            break;
+                        }
+                        else
+                        {
+                            Game.print("You don't have "+fullCommand[1]+" in your inventory!");
+                        }
+                        break;
                 case "SAVE":
                     saveGame();
                     Game.print("Game saved!");
+                    inputLog.add("Game Saved!");
                     break;
                 case "LOAD":
                     loadGame();
                     Game.print("Game loaded!");
+                    inputLog.add("Game Loaded!");
                     break;
                 case "EXIT":
                     Game.print("Farewell, see you next time!");
                     break;
                 default:
-                    Game.print(location);
                     Game.print("What should Myra do?: ");
-                    Game.print("HINT: Type 'I' to open inventory");
+                    Game.print("HINT: ");
                     break;
-            }//End input switch case
-        }//End while loop
-    }//End run game
-}//end game class
+            }
+        }
+    }//End game

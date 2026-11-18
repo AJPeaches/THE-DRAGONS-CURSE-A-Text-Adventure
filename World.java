@@ -43,7 +43,7 @@ public class World {
         pit.setIsLocked(true);//requires RUSTEDKEY to unlock
         //Treasure Room 1
         treasure1.addExit(pit, 3);//south
-        treasure1.setIsLocked(true);//requires dragon's blessing to cross pit
+        treasure1.setIsLocked(true);//requires dragon's blessing to cross pit & misshapen key to open door
         //Temple Center
         templeCenter.addExit(entrance, 4);//up
         templeCenter.addExit(thornHall, 2);//north
@@ -53,11 +53,12 @@ public class World {
         thornHall.addExit(lily, 2);//north
         //Lily Room
         lily.addExit(thornHall, 3);//south
-        lily.addItem("RUSTEDKEY", new Item("RUSTEDKEY", false));
+        lily.addItem("RUSTEDKEY", new Item("RUSTEDKEY", false));//unlocks door to pit. 
         lily.setIsLocked(true);//requires fire spell to unlock
         //Altar
         altar.addExit(templeCenter, 2);//north
         altar.addExit(treasure1, 3);//south
+        altar.addItem("CANDLE", new Item("CANDLE", true));//Melted onto altar
         //Treasure Room 2
         treasure2.addExit(altar, 2);//north
         treasure2.addExit(hiddenTomb, 5);//down
@@ -73,10 +74,11 @@ public class World {
         decoratedHall.addExit(library, 2);//north
         //Library
         library.addExit(decoratedHall, 3);//south
-        library.addItem("RUSTEDKEY", new Item("FADEDPRAYERBOOK", false));
+        library.addItem("FADEDPRAYERBOOK", new Item("FADEDPRAYERBOOK", false));
         library.setIsLocked(true);//Requires TARNISHEDKEY to unlock
         //Dragon Chamber
         dragonRoom.addExit(antechamber, 4);//up
+        dragonRoom.addItem("DRAGONSBLESSING", new DragonBlessing());
 
         return exterior;//Start game in exterior
     }

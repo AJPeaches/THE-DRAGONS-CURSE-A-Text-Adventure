@@ -8,7 +8,6 @@ public class Room { //define room class variables
     private String name;//room name
     private Room directions [];//Directions array 
     private boolean isLocked;
-    public static HashMap <String, Item> ItemList = new HashMap<>();// Contains String as Key, Item as what's in map
     public static HashMap <String, String> RoomMap = new HashMap<>();
     public static HashMap <String, Room> WorldExplored = new HashMap<>();
     
@@ -49,22 +48,22 @@ public class Room { //define room class variables
     }
 
     public Item getItem(String itemName){
-        return ItemList.get(itemName);
+        return Item.ItemList.get(itemName);
     }
 
     public void addItem(String name, Item i){//i = item
-        ItemList.put(name, i);
+        Item.ItemList.put(name, i);
     }
 
     public boolean hasItem(String name){//just checks if hasItem status
-        return ItemList.containsKey(name);
+        return Item.ItemList.containsKey(name);
     }
 
     public void removeItem(String name){
-        ItemList.remove(name);
+        Item.ItemList.remove(name);
     }
 
     public String toString(){
-        return name + getDesc(); //Add line break between name and description later if possible
+        return name +"\n"+ getDesc(); //Add line break between name and description later if possible
     }
 }
