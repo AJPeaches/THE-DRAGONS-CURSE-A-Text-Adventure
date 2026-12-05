@@ -2,15 +2,14 @@ package TextAdventure;
 
 import java.util.HashMap;
 
-import Labs.RoomTest;
-
 public class Room { //define room class variables
     private String name;//room name
     private Room directions [];//Directions array 
     private boolean isLocked;
     public static HashMap <String, String> RoomMap = new HashMap<>();
     public static HashMap <String, Room> WorldExplored = new HashMap<>();
-    
+    public static HashMap <String, Item> RoomItemList = new HashMap<>();
+    public static HashMap <String, NPC> NPCList = new HashMap<>();
 
     public Room (String n) {
     name = n;
@@ -25,6 +24,9 @@ public class Room { //define room class variables
 
     public String getDesc(){
         return RoomMap.get(name);
+    }
+    public void setRoomDesc(String roomName, String whatdesc){
+        RoomMap.replace(roomName, whatdesc);//replaces/updates room desc
     }
 
     public void setName(String whatName){
@@ -47,23 +49,35 @@ public class Room { //define room class variables
         isLocked = lock;
     }
 
-    public Item getItem(String itemName){
-        return Item.ItemList.get(itemName);
+    public static Item getRoomItem(String itemName){
+        return RoomItemList.get(itemName);
     }
 
     public void addItem(String name, Item i){//i = item
-        Item.ItemList.put(name, i);
+        RoomItemList.put(name, i);
     }
 
-    public boolean hasItem(String name){//just checks if hasItem status
-        return Item.ItemList.containsKey(name);
+    public boolean hasItem(String name){//just checks if item exists?
+        return RoomItemList.containsKey(name);
     }
 
-    public void removeItem(String name){
-        Item.ItemList.remove(name);
+    public void removeItem(String name){//deletes item from room and item list
+        RoomItemList.remove(name);
+    }
+
+    public void addNPC(String name, NPC npc){
+        NPCList.put(name, npc);
+    }
+
+    public NPC getNPC(String n){
+        return NPCList.get(n);
+    }
+    
+    public NPC removeNPC(String name){
+        return NPCList.remove(name);
     }
 
     public String toString(){
-        return name +"\n"+ getDesc(); //Add line break between name and description later if possible
+        return name +"\n" + getDesc(); //Add line break between name and description later if possible
     }
 }

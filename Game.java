@@ -2,8 +2,6 @@ package TextAdventure;
 
 import java.util.Scanner;
 
-import Labs.ItemTest;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -16,51 +14,61 @@ import java.util.HashMap;
 
 public class Game {
     public static String error = "ERROR";
+    public static String intro = "MYRA, a priestess of the Old Gods and a talented healer, has come far from home. Her journey started in her home, the Old Wood, where she grew up alongside " + //
+                "SIGURD. SIGURD, a wood carver and barbaric fighter, whose mother fled from the Lowlands of Shadow with her baby, came to know MYRA as a younger sister of sorts. Things were " + //
+                "peaceful for a time. Until the Curse began to spread. One morning, after a forboding dream, MYRA and SIGURD made the trip to the Dragon of the Forest--and learned of the horrible truth: " + //
+                "The Dragons are dying. But HOPE is not lost! Not yet! For the DRAGON-HEARTED can be found, and it is they who can repell the forces of the Dragons' Curse, they who can scorch the seeds of " + //
+                "division and strife, they who can show the world that hate can never triumph over HOPE! \n" + //
+                "And so, MYRA and SIGURD struck out in search of the legendary DRAGON-HEARTED: The Whisperer, Reflection of Order; The Guardian, Right Hand of Night; The Blood Mage, Ember of Revolution; " + //
+                "The Knight, Thunder of Justice; The Ronin, Seaswept Warrior of the East; and The Drifter, Wanderer of the Barrens. \n" + //
+                "On their journey to find the DRAGON-HEARTED, MYRA and SIGURD found friends in ANARAKAN, leader of the Fiery Peaks and a skilled mage; in FALKOR, knight of the fallen Princess Bryndis; in TATSUYA, a samurai of the distant Isle of Eternal Blossom; \n" + //
+                "and, after a brief duel, in GRIMR, a skilled--but reformed--thief and hunter. Together, the six have done their best to fill in for the still-absent DRAGON-HEARTED as they continue their search. \n" + //
+                "It is this search that brings the party to the Pyramid, following multiple encounters with the sowers of the Curse and an inadvertent hint from the one they call THE ORIGIN.";
     protected static Room location = World.buildWorld();
     protected static ArrayList <Item> inventory = new ArrayList<Item>();//player inventory list
-    protected static ArrayList <String> inputLog = new ArrayList<>();
     protected static GameGUI gui;
+    public static boolean canWin = false;
     
     static Scanner input = new Scanner(System.in);
 
     //Main: runs game
     public static void main(String[] args){
         addRoomDesc();
-        //addItemDesc();
+        addItemDesc();
         gui = new GameGUI();
         gui.createGUI();
-        print("");
+        print(intro);
     }
 
     public static void addRoomDesc(){
-            File RoomDescriptions = new File("RoomDescriptions.txt");
-            if (RoomDescriptions.exists()){
-                try {
-                    String name = "";//room name
-                    String desc = "";//room desc
-                    String line = "";//current line, there to prevent skipping lines
-                    Scanner roomReader = new Scanner(RoomDescriptions);
-                    while (roomReader.hasNextLine()){
-                        name = roomReader.nextLine();
-                        desc = "";
-                        line = "";
-                        while (!line.equals("#")){
-                            desc += line;
-                            line = roomReader.nextLine();
-                        }
-                        Room.RoomMap.put(name, desc);
+        File RoomDesc = new File("RoomDesc.txt");
+        if (RoomDesc.exists()){
+            try {
+                String name = "";//room name
+                String desc = "";//room desc
+                String line = "";//current line, there to prevent skipping lines
+                Scanner roomReader = new Scanner(RoomDesc);
+                while (roomReader.hasNextLine()){
+                    name = roomReader.nextLine();
+                    desc = "";
+                    line = "";
+                    while (!line.equals("#")){
+                        desc += line;
+                        line = roomReader.nextLine();
                     }
-                    roomReader.close();
+                    Room.RoomMap.put(name, desc);
                 }
-                catch(Exception exeception){
-                    Game.print(error);
-                    exeception.printStackTrace();
-                }
+                roomReader.close();
             }
+            catch(Exception exeception){
+                Game.print(error);
+                exeception.printStackTrace();
+            }
+        }
     }
 
     public static void addItemDesc(){
-            File ItemDesc = new File("ItemDescriptions.txt");
+            File ItemDesc = new File("ItemDesc.txt");
             if (ItemDesc.exists()){
                 try {
                     String name = "";//item name
@@ -75,7 +83,7 @@ public class Game {
                             desc += line;
                             line = itemReader.nextLine();
                         }
-                        Room.RoomMap.put(name, desc);
+                        Item.ItemMap.put(name, desc);
                     }
                     itemReader.close();
                 }
@@ -122,35 +130,28 @@ public class Game {
     public static void print(Object obj){
         gui.updateGameText(obj.toString());
     }
-    //Input Log is list of game reactions ie you move north, you pick up a key
-    public static String getInputLog(){
-        String inputString = "";
-        for (String s : inputLog){
-                inputString += s + "\n";
-            }
-            return inputString;
-    }
     //Location retriever for other classes
     public static Room getLocation(){
         return location;
     }
 
-    //Take Item
+    //Item methods
+    @SuppressWarnings("static-access")
     public static void takeItem(String name){
         name = name.strip();
         if (location.hasItem(name) == true){//Checks if location has item with inputted name
-            if (location.getItem(name).isHeavy() == false){
-                inventory.add(location.getItem(name));
-                Game.print("Myra takes the "+location.getItem(name)+"!");//
+            if (location.getRoomItem(name).isHeavy() == false){
+                addToInventory(name);
+                Game.print("Myra takes the "+name+"!");//
                 location.removeItem(name);
+                World.UpdateRoomDesc();
             }
-            else if (location.getItem(name).isHeavy() == true){
-                Game.print("Myra cannot lift the "+location.getItem(name)+"!");
+            else if (location.getRoomItem(name).isHeavy() == true){
+                Game.print("Myra cannot lift the "+name+"!");
             }
         }
         else {
             Game.print("There is no "+name+" to take!");
-            inputLog.add("There is no "+name+" to take!");
         }
     }
 
@@ -171,12 +172,12 @@ public class Game {
     }
 
     public static void addToInventory(String name){
-        Item i = Item.getItem(name);
+        Item i = getItem(name);
         inventory.add(i);
     }
 
     public static void removeFromInventory(String name){
-        Item i = Item.getItem(name);
+        Item i = getItem(name);
         inventory.remove(i);
     }
 
@@ -187,6 +188,18 @@ public class Game {
                 item = i;
         }
         return item;
+    }
+
+    @SuppressWarnings("static-access")
+    public static Item getItem(String name){
+        Item i = null;
+        if (findInventoryItem(name) != null){
+            i = findInventoryItem(name);
+        }
+        else if(location.hasItem(name) == true){
+            i = location.getRoomItem(name);
+        }
+        return i;
     }
 
     //move method
@@ -213,24 +226,21 @@ public class Game {
                 break;
             default:
                 Game.print("Please input a valid direction.");
-                inputLog.add("Please input a valid direction!");
                 return;
         }
         //End Switch case
         if (location.getExit(way) != null){
             if (location.getExit(way).checkIsLocked() == true){
                 Game.print("The door is locked!");
-                inputLog.add("The door is locked!");
                 return;
             }
             else {
                 Game.print("Myra moves "+ d.toLowerCase()+".");
-                inputLog.add("Myra moves "+ d.toLowerCase()+".");
+                
                     }
                 }
             else {
                 Game.print("Myra cannot go that way!");
-                inputLog.add("Myra cannot go "+d+"!");
                 return;
             }
                 location = location.getExit(way);
@@ -238,11 +248,12 @@ public class Game {
     }  
 
     //Run game method
+    @SuppressWarnings("static-access")
     public static void runGame(String c){
         String [] fullCommand;
         fullCommand = c
             .toUpperCase()
-            .replaceAll("\\b(THE|TO\\", " ")
+            .replaceAll("\\b(THE|TO)\\b", " ")
             .split(" ");
         String command = fullCommand[0];
         String itemName;
@@ -250,17 +261,14 @@ public class Game {
                 case "GO":
                     if (fullCommand.length < 2){
                         Game.print("Please input a direction to move.");
-                        inputLog.add("Please input a direction to move.");
                     }
                     else     
                         move(fullCommand [1]);
                     break;
-
                 case "EAST", "WEST", "NORTH", "SOUTH", "UP", "DOWN":
                     move(command);
                     break;
-
-                case "TAKE", "GRAB":
+                case "TAKE":
                     if (fullCommand.length < 2){
                             Game.print("Please input an item to take.");
                             break;
@@ -271,7 +279,6 @@ public class Game {
                     }
                     takeItem(itemName);
                     break;
-
                 case "USE":
                     if (fullCommand.length < 2){
                             Game.print("Please input an item to use.");
@@ -291,27 +298,55 @@ public class Game {
                             Game.print("You don't have "+fullCommand[1]+" in your inventory!");
                         }
                         break;
+                case "LOOK":
+                    if (fullCommand.length < 2){
+                        Game.print("Please input something to look at.");
+                        break;
+                    }
+                    else if (location.hasItem(fullCommand[1])){
+                        location.getRoomItem(fullCommand[1]).look();
+                    }
+                    else {
+                        Game.print("Myra looks at "+fullCommand[1]+" but doesn't see anything else of note.");
+                    }
+                    break;
                 case "OPEN":
                     if (fullCommand.length < 2){
-                            Game.print("Please input something to open.");
-                            break;
+                        Game.print("Please input something to open.");
+                    break;
+                    }
+                    else if (findInventoryItem(fullCommand[1]) != null){//if inventory contains string name
+                        findInventoryItem(fullCommand[1]).open();
+                    }
+                    else if (location.hasItem(fullCommand[1])){
+                        location.getRoomItem(fullCommand[1]).open();
+                    }
+                    break;
+                case "TALK":
+                    if(location.getNPC(fullCommand[1]) != null){
+                        location.getNPC(fullCommand[1]).talk();
+                    }
+                    break;
+                case "GIVE":
+                    if (location.getNPC(fullCommand[1]) != null){
+                        if(findInventoryItem(fullCommand[2]) != null){
+                            location.getNPC(fullCommand[1]).give(findInventoryItem(fullCommand[2]));
                         }
-                    else if (findInventoryItem(fullCommand[1])!=null){//if inventory contains string name
-                            ItemTest.getItem(fullCommand[1]).open();
+                        else{
+                            Game.print("Myra doesn't have "+fullCommand[2]+"!");
                         }
-                        else if (location.hasItem(fullCommand[1])){
-                            location.getItem(fullCommand[1]).open();
-                        }
-                        break;
+                    }
+                    else {
+                        Game.print(fullCommand[1]+" isn't in this room!");
+                    }
+                    break;    
                 case "SAVE":
                     saveGame();
                     Game.print("Game saved!");
-                    inputLog.add("Game Saved!");
                     break;
                 case "LOAD":
                     loadGame();
                     Game.print("Game loaded!");
-                    inputLog.add("Game Loaded!");
                     break;
                 case "EXIT":
                     Game.print("Farewell, see you next time!");

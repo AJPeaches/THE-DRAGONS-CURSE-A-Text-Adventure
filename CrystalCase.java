@@ -10,18 +10,16 @@ public class CrystalCase extends Item{
 
     @Override 
     public void open(){
-        if (Game.findInventoryItem("CRYSTALCASE")!=null){
-            if (openedCase == false){
-                Game.print("Myra opens the small crystal case. Inside are four small crystals!");
-                Game.addToInventory("BLUECRYSTAL");
-                Game.addToInventory("GREENCRYSTAL");
-                Game.addToInventory("BLACKCRYSTAL");
-                Game.addToInventory("REDCRYSTAL");
-                openedCase = true;
-            }
-            if (openedCase == true){
-                Game.print("Myra already opened the crystal case!");
-            }
+        if (openedCase == false){
+            Game.print("Myra opens the small crystal case. Inside are four small crystals!");
+            Game.inventory.add(new BlueCrystal());
+            Game.inventory.add(new GreenCrystal());
+            Game.inventory.add(new BlackCrystal());
+            Game.inventory.add(new RedCrystal());
+            openedCase = true;
+        }
+        else if (openedCase == true){
+            Game.print("Myra already opened the crystal case!");
         }
     }
 

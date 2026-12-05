@@ -1,7 +1,6 @@
 package TextAdventure;
 
 import javax.swing.*;
-import javax.swing.border.Border;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -28,7 +27,7 @@ public class GameGUI {
     }
 
     public void createGUI(){
-        window = new JFrame("Dragon's Curse: Explore the Temple! - Text Adventure");
+        window = new JFrame("Dragon's Curse: Find the Dragon-Hearted! - A Text Adventure");
         window.setSize(800, 600);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.getContentPane().setBackground(backgroundColor);
@@ -104,8 +103,6 @@ public class GameGUI {
         roomscroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         roomscroll.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         outputPanel.add(roomscroll);
-        
-        //outputPanel.add(roomDescArea);
 
         outputArea = new JTextArea();
         //outputArea.setBounds(50, 90, 700, 500);
@@ -131,11 +128,10 @@ public class GameGUI {
     }
     
     public void updateGameText(String text) {
-        outputArea.setText(""); // Clear previous output
+        //outputArea.setText(""); // Clear previous output
         roomDescArea.setText(""); // Clear previous room description
         RoomLabel.setText("Location: " + Game.getLocation().getName());
         roomDescArea.setText(Game.getLocation().getDesc());
-        outputArea.append(Game.getInputLog());
         outputArea.append("\n"+text);
     }
 

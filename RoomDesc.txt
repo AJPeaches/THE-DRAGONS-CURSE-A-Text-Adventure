@@ -1,0 +1,114 @@
+Outside the Pyramid
+Before Myra stands the ancient shape of a pyramid. 
+Grimr shifts uncomfortably at the sight of it, eye tracing the un-mortared sandstone bricks. 
+A stone door seals the interior of the pyramid from prying eyes and eroding winds. 
+Wind, for no rain could hope to touch the barren sands of the Forlorn Wastes. 
+West lies the Pyramid.
+#
+Entrance
+The heavy stone doors slide open, revealing the dusty interior of the temple. 
+In the center of the room sits a pedestal, on it sits a well made case. There sit three doorways, each with smaller stone doors blocking the way. 
+Straight ahead lies a cracked door, through a small gap Myra can see what appear to be stairs descending further into the darkness of the pyramid. 
+At the right and left two undamaged doors stand strong, twins except for how the right has a small keyhole in its surface. 
+East lies the Exit. 
+North lies the Pit. 
+South lies the Strange Room. 
+Down lies the Center of the Temple. 
+#
+The Pit
+Unlocking the door, the pale stone scrapes open. 
+What first seems to be a long hallway is quickly revealed to be a room divided by a gaping chasm, darkness giving way only to more darkness. 
+There is a door on the other side, sparkling with gold leaf, only Myra can see no way of crossing the pit. 
+South lies the Entrance. 
+North lies the Treasure Stash beyond the Pit. 
+#
+Treasure Stash Beyond the Pit
+Tapestries of wars long forgotten and glorious kingdoms buried beneath sand and ash; glass vials of undried ink; small animals wittled from hardwood. 
+These are the treasures of a people long gone, of a humble people. There are no great riches here, only memories that none are left to parse... 
+None but one. Perhaps they would appreciate a memento? A well loved Carved Horse stands out. 
+South lies the Pit.
+#
+Strange Room
+Stepping into the strange room, Myra can see that the room itself is almost plain. Large stone brick walls, smooth floors, all pale and sandy. 
+It makes the tile decorating the doorway to the south a strange outliar. Teal, lapis lazuli blue, white marble streaked with gold... 
+Strangely grand. The stone door is nothing special, save the small, kite-shaped hole at her eye-height. 
+Above the door is carved... something. 
+Only, Myra cannot read it! She'd like to think she isn't that short, but from her vantage point the 
+scrawl is illegible. Perhaps if she had a way to raise that vantage point? 
+North lies the Entrance. 
+South lies the Sealed Room. 
+#
+Sealed Chamber
+The door grinds open, revealing a small room with an overturned shelf. 
+Cobwebs catch on Falkor's armor and they grumble, trying to wipe off the silk. 
+On the stone floor a small, rusted key catches Myra's eye.
+North lies the Strange Room.
+#
+Central Chamber
+A large circular chamber sits at what seems to be the center of the temple. 
+Quietly, running water can be heard. Once more, three doors can be seen, though one sits open. 
+Straight ahead more stairs lower into the choking darkness. 
+At the left an intricately carved doorway wraps around a simple door, small roots poking from the small gaps under the stone door. 
+Up the stairs lies the Entrance. 
+North lies the Thorned Hall. 
+South lies the Altar.
+Down the Stairs lies the Antechamber.
+#
+Thorned Hall
+Gnarled vines curl throughout the winding hall, blocking forward progression. 
+Just visible beyond the briars sits a door. But despite the astounding awe this hall should envigor, Myra can sense a presence coming from the brambles--an enchantment of some sort. 
+South is the Central Chamber. 
+North is the Thorns' Ward.
+#
+Desert Lily's Cage
+
+Saved by the flame, a pure white lily awaits in a fine silver cage. 
+Hung by fraying twine on one of the thin bars is a silver, tarnished key. 
+South is the Thorned Hall. 
+#
+Altar
+The first thing that catches Myra's attention is the flickering of candlelight. 
+An altar to some forgotten God decays beneath centuries, if not millennia, of dust. 
+There is the gentle scent of beeswax and something bright, sweet, almost herbal. Scented candles? 
+South, through an open door, is the glint of gold.
+South lies the Treasure Stash by the Altar. 
+North lies Central Chamber.
+#
+Treasure Stash by the Altar
+Glittering gold coins; runes and long lost tales on finely aged parchment; bangles encrusted with precious stones and imported shells: 
+the valuables of an ancient society, left to be erroded by the sands of time like all treasure. 
+None remain that would miss these treasures... Perhaps something small, for the road? 
+North lies the Altar.
+#
+Decorated Hall
+The first thing Myra notices is the muted glitter of polished tiles in flowering patterns on the walls, on the floor, even on the ceiling. 
+Teal, deep blue, pale green, and gold-flecked marble, grouted with gold dust. Its grandious and beautiful.  
+North is the Library.
+South is the Antechamber.
+#
+Library
+The smell of ancient books and mildew saturates the towering hall. 
+Shelves upon shelves of leather tomes and trinkets and... there is the sound of dripping water. 
+Myra looks up, and watches a drop of water plunk onto the stone floor. Another, one of the shelves. 
+Myra looks at Falkor, watching as they cross the room an pull one of the books from the shelf. They open it. 
+Part of the page peels off and splats to the floor with a wet thump. 
+It looks like Falkor might have something to 'say'.
+South lies the Decorated Hall.
+#
+Antechamber
+Beyond the door, straight ahead, eminates the unmistakeable presence of a dragon. Only, the feeling is different. Myra is familiar with that awe, the reverence, the... joy, of beholding the divine. 
+She knows it well. And she known the pleasure of the Dragons--of looking down at the little things they care for and are cared for by--and seeing them happy to see you. Mutual happiness born of mutual connection. 
+This feeling, buried beneath the sands, is... 
+Well, Myra gets the feeling that she should be as prepared as possible before continuing deeper into the Pyramid. 
+North lies the Decorated Hall.
+#
+Hidden Tomb
+A single stone sarcophagus sits in the tiny nook. Thick films of dust and veils of spider silk cover the surface of the sarcophagus. 
+The stone is rough where it isn't detailed or smoothed over by dust. Myra wants to admire it, to see the work that went into such a hidden burial place. 
+Back up the stairs lies the Treasure Stash by the Altar.
+#
+Dragon's Chamber
+Iron rattles, a deep growl cuts through the silence. From the deepest depths of this long sealed Pyramid comes the rage of a dragon--Sandy scaled and chained to the wall. 
+Myra has only a second to wonder--The dragon raises its two heads and snaps out to bite at her and the others! The Chained Dragon slams its massive claws, and the stone door grinds closed behind them. 
+Bravely Falkor steps forward, shield raised. It's a fight!
+#

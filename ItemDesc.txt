@@ -1,0 +1,95 @@
+DOORS
+Erroded by time and sand, the grand stone doors of the pyramid--the Forsaken Catacombs, Grimr mumbles--
+loom. What a sight they must have been in their prime...
+#
+RUSTEDKEY
+Found beyond the grasping thorns, 
+hung on a cord of twine beside an impossible blossom. 
+Eaten by rust, the shaft of the key has a thin crack running straight across 
+it. Handle with care!
+#
+BROKENKEY
+The remains of the rusted key. Two pieces of an ancient key given to Myra by Falkor. 
+Perhaps it could be mended and used again?
+#
+MISSHAPENKEY
+The rusted, then broken key, now reforged! The shaft is a little uneven, 
+the bow a little warped. Shows character! It should still work just fine.
+# 
+TARNISHEDKEY
+Silvery key, aged. 
+The bow is hewn into rolling waves, or perhaps dunes.
+#
+CRYSTALCASE
+A thin case, decorated at the corners with filigree vines. Locked only by a small latch.
+#
+GREENCRYSTAL
+Delicate green crystal faceted into a narrow diamond. 
+Within its depths the shape of a leaf is faintly visible. 
+#
+BLACKCRYSTAL
+Delicate black crystal faceted into a narrow diamond. 
+Flecked with specks of deep red. Holding it gives a forboding feeling.
+#
+REDCRYSTAL
+Delicate red crystal faceted into a narrow diamond. 
+Light catches oddly within its core, giving the illusion of a burning flame.
+#
+BLUECRYSTAL
+Delicate deep blue crystal faceted into a narrow diamond. 
+Turned in the hand it’s hue is reminiscent more of a distant sea, waves churning just below the surface.
+#
+ANCIENTAMULET
+Once clutched by a long dead priestess of the Old Order. 
+Its central gem is faded and cracked, but seems to have brilliant in the time of the priestess.
+#
+FADEDPRAYERBOOK
+Ink long faded with age, only a singular passage remains legible:
+In Darkest Depth, 
+In Deepest Night,
+I am the child of Humanity's greatest gift.
+I am the bounty of the oasis.
+I am ----
+The last word is a black smudge of ink. Water damage, from the look of it. 
+#
+DRAGONSBLESSING
+Ephemeral, formless magic entrusted to Myra and her friends by the Chained Dragon. 
+Bends to the needs of its holder, and makes the air smell faintly of lotus. 
+#
+CRYSTALRIDDLE
+Where the flame of Life meets its end 
+When ashes give way to fresh spring 
+I seek the End, the Beginning, of all things 
+I seek my end, End of Earth and Sky. 
+... 
+Then a small space, where a different hand scrawls: 
+Can you not hear it 
+Calling through the wall?
+#
+CANDLE
+A candle, stuck to the altar with melted wax, burns evermore. Actually, that's not a metaphor, is it? 
+Now that Myra is paying more attention to it, she realizes she can feel a slight... enchantment to it. 
+Perhaps Anarakan would have something to say about it?
+#
+SARCOPHAGUS
+Crouching, but not touching the stone coffin, Myra takes a good look at the sarcophagus. ... The carved 
+vines and flowers on the top are quite beautiful. She spies lilies and lotuses. She walks the length of the 
+sarcophagus but pauses at the hairline crack cutting cleanly through the lid, all the way through. Leaning closer 
+she can see a thin slice of what--who--rests inside. Includind a small, glinting shape. It feels importatnt. This space, 
+and this room. Grimr has to know more than they are letting on.
+#
+BRIARS
+The overly-vital vines, thick with water and overgrown with wicked thorns, are impassable. Perhaps, with the combined effort 
+of both Myra and Anarakan, they can be conquered?
+#
+PEDESTAL
+The pedestal, far too heavy to move for Myra, even with the help of Sigurd or Falkor, is softened at the edges of the facets. 
+Lotuses and lilypads carved and faintly colored by flaking paint. Though the choice in plants stood out to her, 
+perhaps it was more an admiration of distant waterlife? After all, there could be no lotus in the barren deserts. 
+#
+PARCHMENT
+Posted on the wall, almost reminiscent of the job postings on the community board back home. Only, Myra can't read a word. Which... Is a little odd. 
+Just considering she had no trouble with the puzzle in the Strange Room. It almost looks like the pictograph-based language of Tatsuya's homeland. 
+Tatsuya follows her gaze, hums, and pulls one from the wall. Or, what they had assumed was the wall. With a pice gone, the ruse is unveiled: 
+The papers cover a doorway. Pulling the papers away, Tatsuya puts them neatly in a pile. 
+#

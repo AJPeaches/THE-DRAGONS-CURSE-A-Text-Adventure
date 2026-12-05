@@ -3,15 +3,19 @@ package TextAdventure;
 import java.util.HashMap;
 
 public class Item {
-    public static HashMap <String, Item> ItemList = new HashMap<>();// Contains String as Key, Item as what's in map
+    // Contains String as Key, Item as what's in map
      //variables
     private String itemName;
-    //private String itemDesc;
+    private String itemDesc;
     private boolean isHeavy = true;
+    public static HashMap <String, Item> ItemList = new HashMap<>();//name, item oject. All items.
+    public static HashMap <String, String> ItemMap = new HashMap<>();//name, desc
     //constructor 
     public Item(String n, boolean weight){
         itemName = n;
         isHeavy = weight;
+        ItemList.put(n, this);//adds to item masterlist
+        itemDesc = "";
     }
 
     public String getItemName(){
@@ -22,16 +26,21 @@ public class Item {
         itemName = whatName;
     }
 
-    public static Item getItem(String name){
-        return ItemList.get(name);
+    public String getItemDesc(){
+        return itemDesc = ItemMap.get(itemName);
     }
+
     //Super Methods
     public void useItem(){
-        Game.print("Myra cannot use this item here!");
+        Game.print("Myra cannot use "+itemName+"here!");
     }
 
     public void open(){//For: Crystal Case
-        Game.print("Myra cannot open that!");
+        Game.print("Myra cannot open "+itemName+"!");
+    }
+
+    public void look(){
+        Game.print(getItemDesc());
     }
 
     public void addToInventory(Item i){
@@ -51,6 +60,7 @@ public class Item {
     }
     //Item to String: Item Name - TODO addItemDesc
     public String toString(){
-        return itemName; //+ "/n" + item desc
+        itemDesc = getItemDesc();
+        return itemName + "\n" + itemDesc;
     }
 }

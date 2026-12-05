@@ -2,85 +2,144 @@ package TextAdventure;
 
 public class World {
     public static Room buildWorld (){
-        Room exterior = new Room ("Outside the Pyramid");
-        Room entrance = new Room ("Entrance");
-        Room pit = new Room ("The Pit");
-        Room treasure1 = new Room ("Treasure stash beyond the Pit");
-        Room crystalPuzzle = new Room ("Strange Room");
-        Room sealedRoom = new Room ("Sealed Chamber");
-        Room templeCenter = new Room ("Central Chamber");
-        Room thornHall = new Room ("Thorny Hall");
-        Room lily = new Room ("Desert Lily's Cage");
-        Room altar = new Room ("Altar");
-        Room treasure2 = new Room ("Treasure Stash by the Altar");
-        Room decoratedHall = new Room ("Decorated Hall");
-        Room library = new Room ("Library");
-        Room antechamber = new Room ("Antechamber");
-        Room hiddenTomb = new Room ("Hidden Tomb");
-        Room dragonRoom = new Room ("Dragon's Chamber");
+        Room OutsideThePyramid = new Room ("Outside the Pyramid");
+        Room Entrance = new Room ("Entrance");
+        Room ThePit = new Room ("The Pit");
+        Room TreasureStashBeyondThePit = new Room ("Treasure Stash Beyond the Pit");
+        Room StrangeRoom = new Room ("Strange Room");
+        Room SealedChamber = new Room ("Sealed Chamber");
+        Room CentralChamber = new Room ("Central Chamber");
+        Room ThornHall = new Room ("Thorned Hall");
+        Room DesertLilysCage = new Room ("Desert Lily's Cage");
+        Room Altar = new Room ("Altar");
+        Room TreasureStashByTheAltar = new Room ("Treasure Stash by the Altar");
+        Room DecoratedHall = new Room ("Decorated Hall");
+        Room Library = new Room ("Library");
+        Room Antechamber = new Room ("Antechamber");
+        Room HiddenTomb = new Room ("Hidden Tomb");
+        Room DragonsChamber = new Room ("Dragon's Chamber");
         
         //Exterior
-        exterior.addExit(entrance, 1);//west
-        exterior.addItem("DOORS", new Item ("DOORS", true));
+        OutsideThePyramid.addExit(Entrance, 1);//west
+        OutsideThePyramid.addItem("DOORS", new Item ("DOORS", true));
         //Entrance
-        entrance.addExit(exterior, 0);//east
-        entrance.addExit(templeCenter, 5);//down
-        entrance.addExit(pit, 2);//north
-        entrance.addExit(crystalPuzzle, 3);//south
-        entrance.addItem("PEDESTAL", new Item("PEDESTAL", true));
-        entrance.addItem("CRYSTALCASE", new CrystalCase());
+        Entrance.addExit(OutsideThePyramid, 0);//east
+        Entrance.addExit(CentralChamber, 5);//down
+        Entrance.addExit(ThePit, 2);//north
+        Entrance.addExit(StrangeRoom, 3);//south
+        Entrance.addItem("PEDESTAL", new Item("PEDESTAL", true));
+        Entrance.addItem("CRYSTALCASE", new CrystalCase());
         //Crystal Puzzle
-        crystalPuzzle.addExit(entrance, 2);//north
-        crystalPuzzle.addExit(sealedRoom, 3);//south
+        StrangeRoom.addExit(Entrance, 2);//north
+        StrangeRoom.addExit(SealedChamber, 3);//south
+        StrangeRoom.addNPC("SIGURD", new Sigurd());
         //Sealed Room
-        sealedRoom.addExit(crystalPuzzle, 2);
-        sealedRoom.addItem("SHELF", new Item("SHELF", true));
-        sealedRoom.addItem("TARNISHEDKEY", new Item("TARNISHEDKEY", false));
-        sealedRoom.setIsLocked(true);
+        SealedChamber.addExit(StrangeRoom, 2);
+        SealedChamber.addItem("SHELF", new Item("SHELF", true));
+        SealedChamber.addItem("RUSTEDKEY", new RustedKey());//unlocks pit, changes to broken key on use.
+        SealedChamber.setIsLocked(true);//requires blue crystal
         //Pit
-        pit.addExit(entrance, 3);//south
-        pit.addExit(treasure1, 2);//north
-        pit.setIsLocked(true);//requires RUSTEDKEY to unlock
+        ThePit.addExit(Entrance, 3);//south
+        ThePit.addExit(TreasureStashBeyondThePit, 2);//north
+        ThePit.setIsLocked(true);//requires RUSTEDKEY to unlock
         //Treasure Room 1
-        treasure1.addExit(pit, 3);//south
-        treasure1.setIsLocked(true);//requires dragon's blessing to cross pit & misshapen key to open door
+        TreasureStashBeyondThePit.addExit(ThePit, 3);//south
+        TreasureStashBeyondThePit.setIsLocked(true);//requires dragon's blessing to cross pit & misshapen key to open door
         //Temple Center
-        templeCenter.addExit(entrance, 4);//up
-        templeCenter.addExit(thornHall, 2);//north
-        templeCenter.addExit(antechamber, 5);//down
+        CentralChamber.addExit(Entrance, 4);//up
+        CentralChamber.addExit(ThornHall, 2);//north
+        CentralChamber.addExit(Altar, 3);//south
+        CentralChamber.addExit(Antechamber, 5);//down
         //Thorn Hall
-        thornHall.addExit(templeCenter, 3);//south
-        thornHall.addExit(lily, 2);//north
+        ThornHall.addExit(CentralChamber, 3);//south
+        ThornHall.addExit(DesertLilysCage, 2);//north
+        ThornHall.addItem("BRIARS", new Item("BRIARS", true));
+        ThornHall.addNPC("ANARAKAN", new Anarakan());//tries to burn vines, leave and come back after fixing key
         //Lily Room
-        lily.addExit(thornHall, 3);//south
-        lily.addItem("RUSTEDKEY", new RustedKey());//unlocks door to pit. 
-        lily.setIsLocked(true);//requires fire spell to unlock
+        DesertLilysCage.addExit(ThornHall, 3);//south
+        DesertLilysCage.addItem("TARNISHEDKEY", new TarnishedKey());//unlocks door to library. 
+        DesertLilysCage.setIsLocked(true);//requires fire spell to unlock, thorns block way.
         //Altar
-        altar.addExit(templeCenter, 2);//north
-        altar.addExit(treasure1, 3);//south
-        altar.addItem("CANDLE", new Item("CANDLE", true));//Melted onto altar
+        Altar.addExit(CentralChamber, 2);//north
+        Altar.addExit(TreasureStashBeyondThePit, 3);//south
+        Altar.addItem("CANDLE", new Item("CANDLE", true));//Melted onto altar
         //Treasure Room 2
-        treasure2.addExit(altar, 2);//north
-        treasure2.addExit(hiddenTomb, 5);//down
+        TreasureStashByTheAltar.addExit(Altar, 2);//north
+        TreasureStashByTheAltar.addExit(HiddenTomb, 5);//down
+        TreasureStashByTheAltar.addNPC("TATSUYA", new Tatsuya());//helps find hidden tomb
+        TreasureStashByTheAltar.addItem("PARCHMENT", new Parchment());
         //Hidden Tomb
-        hiddenTomb.addExit(treasure2, 4);//up
-        hiddenTomb.addItem("ANCIENTAMULET", new Item("ANCIENTAMULET", false));
-        hiddenTomb.setIsLocked(true);//requires FADEDPRAYERBOOK to unlock
+        HiddenTomb.addExit(TreasureStashByTheAltar, 4);//up
+        HiddenTomb.addItem("ANCIENTAMULET", new AncientAmulet());
+        HiddenTomb.setIsLocked(true);//requires looking at parchment to unlock
+        HiddenTomb.addItem("SARCOPHAGUS", new Sarcophagus());
+        HiddenTomb.addNPC("GRIMR", new Grimr());//opens sarcophagus
         //Antechamber
-        antechamber.addExit(templeCenter,4);//up
-        antechamber.addExit(dragonRoom, 5);//down
+        Antechamber.addExit(CentralChamber,4);//up
+        Antechamber.addExit(DragonsChamber, 5);//down
+        Antechamber.addExit(DecoratedHall, 2);//north
         //Decorated Hall
-        decoratedHall.addExit(antechamber,3);//south
-        decoratedHall.addExit(library, 2);//north
+        DecoratedHall.addExit(Antechamber,3);//south
+        DecoratedHall.addExit(Library, 2);//north
         //Library
-        library.addExit(decoratedHall, 3);//south
-        library.addItem("FADEDPRAYERBOOK", new Item("FADEDPRAYERBOOK", false));
-        library.setIsLocked(true);//Requires TARNISHEDKEY to unlock
+        Library.addExit(DecoratedHall, 3);//south
+        Library.addItem("FADEDPRAYERBOOK", new FadedPrayerbook());
+        Library.setIsLocked(true);//Requires TARNISHEDKEY to unlock
+        Library.addNPC("FALKOR", new Falkor());
         //Dragon Chamber
-        dragonRoom.addExit(antechamber, 4);//up
-        dragonRoom.addItem("DRAGONSBLESSING", new DragonBlessing());
+        DragonsChamber.addExit(Antechamber, 4);//up
+        DragonsChamber.addNPC("CHAINED DRAGON", new ChainedDragon());
 
-        return exterior;//Start game in exterior
+        return OutsideThePyramid;//Start game in exterior
+    }
+
+    public static void UpdateRoomDesc(){
+        if (Game.findInventoryItem("CRYSTALCASE")!=null){//update text minus crystal case
+            Game.location.setRoomDesc("Entrance", "The dusty interior of the Pyramid, lit by torchlight and thin rays of sunlight, stands solemnly around Myra. "+
+            "The central pedestal, now without its object of display, is oddly lonely. "+
+            "There sit three doorways, each with smaller stone doors blocking the way. "+
+            "Straight ahead lies a cracked door, through a small gap Myra can see what appear to be stairs descending further into the darkness of the pyramid. "+
+            "At the right and left two undamaged doors stand strong, twins except for how the right has a small keyhole in its surface. "+
+            "East lies the Exit. North lies the Pit. South lies the Strange Room. Down lies the Center of the Temple.");
+        }
+        if (Game.location.getName().equals("Entrance")){//if location entrance, used to update what doors are open
+            if (Game.location.getExit(3).checkIsLocked()==false && Game.findInventoryItem("CRYSTALCASE")!=null){//if pit unlocked and has taken crystal case
+                Game.location.setRoomDesc("Entrance", "The dusty interior of the Pyramid, lit by torchlight and thin rays of sunlight, "+
+                "stands solemnly around Myra. The central pedestal, now without its object of display, is oddly lonely. "+
+                "There sit three doorways, only one still blocked by its door, cracked enough to reveal stairs descending into inky darkness. "+
+                "The near-twin doors are out of view, flush with the tops of their doorways. "+
+                "East lies the Exit. North lies the Pit. South lies the Strange Room. Down lies the Center of the Temple.");
+            }//below is if all doors are open
+            else if(Game.location.getExit(3).checkIsLocked()==false && Game.findInventoryItem("CRYSTALCASE")!=null && Room.WorldExplored.containsKey("Central Chamber")){
+                Game.location.setRoomDesc("Entrance", "The dusty interior of the Pyramid, lit by torchlight and thin rays of sunlight, "+
+                "stands solemnly around Myra. The central pedestal, now without its object of display, is oddly lonely. "+
+                "There sit three doorways, all open. To the west stairs descending into inky darkness. "+
+                "The near-twin doors are out of view, flush with the tops of their doorways. "+
+                "East lies the Exit. North lies the Pit. South lies the Strange Room. Down lies the Centeral Chamber.");
+            }
+
+
+            if (Game.canWin==true && Game.location.getName().equals("Outside the Pyramid")){//ending 1
+                Game.location.setRoomDesc("Outside the Pyramid", "Myra and her friends step out into the waning sunlight. "+
+                "The dunes, long ago awash with life, are silent for a moment. "+
+                "Orange stains the scenery, the dying warmth of the way only just beginning to lose to the night's chill."+
+                "Myra, Sigurd, Anarakan, Falkor, Tatsuya, and Grimr are forever changed by their discovery. "+
+                "Never again will they be contented by thoughts of returning to normalcy, to the lives they lived before they struck out on adventure. "+
+                "Myra wonders, fleetingly, why it must be her? Then she wonders if everything has been leading her down this path. Her mother's death. "+
+                "Her meeting Sigurd the way she did. Even her connection to the Old Order. Was it all to prepare her for her destiny? "+
+                "Or, maybe, was it to shape her into the kind of person that would leave all she knew behind for the good of everyone else? "+
+                "She looks at her friends, and sees... Her friends. How can they be anything else? "+
+                "How can they be Dragon-Hearted, scared as they are?"+
+                "\n..."+
+                "But... Didn't they say that courage is not the abscence of fear, but the will to move on despite it?"+
+                "\n..."+
+                "Is she that brave?"+
+                "\n..."+
+                "Maybe it's okay, if she doesn't know. If none of them do. Because she knows that they'll never stop fighting for the chance for it to be true."+
+                "They have too much to lose to give up now.");
+                Game.print("Congradulations! You've Won Dragon's Curse: Find the Dragon-Hearted! \n Thank you for playing my game, and I hope you enjoyed it!");
+            }
+        }
     }
     // //testing main for lab 2
     // public static void main (String [] args){
