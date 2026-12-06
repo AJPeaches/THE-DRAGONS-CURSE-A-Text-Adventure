@@ -2,6 +2,8 @@ package TextAdventure;
 
 public class World {
     public static Room buildWorld (){
+
+        final boolean lockStatus = false;
         Room OutsideThePyramid = new Room ("Outside the Pyramid");
         Room Entrance = new Room ("Entrance");
         Room ThePit = new Room ("The Pit");
@@ -44,6 +46,7 @@ public class World {
         ThePit.setIsLocked(true);//requires RUSTEDKEY to unlock
         //Treasure Room 1
         TreasureStashBeyondThePit.addExit(ThePit, 3);//south
+        TreasureStashBeyondThePit.addItem("CARVEDHORSE", new Item("CARVEDHORSE", false));
         TreasureStashBeyondThePit.setIsLocked(true);//requires dragon's blessing to cross pit & misshapen key to open door
         //Temple Center
         CentralChamber.addExit(Entrance, 4);//up
@@ -54,7 +57,7 @@ public class World {
         ThornHall.addExit(CentralChamber, 3);//south
         ThornHall.addExit(DesertLilysCage, 2);//north
         ThornHall.addItem("BRIARS", new Item("BRIARS", true));
-        ThornHall.addNPC("ANARAKAN", new Anarakan());//tries to burn vines, leave and come back after fixing key
+        ThornHall.addNPC("ANARKAN", new Anarkan());//tries to burn vines, leave and come back after fixing key
         //Lily Room
         DesertLilysCage.addExit(ThornHall, 3);//south
         DesertLilysCage.addItem("TARNISHEDKEY", new TarnishedKey());//unlocks door to library. 
@@ -66,11 +69,11 @@ public class World {
         //Treasure Room 2
         TreasureStashByTheAltar.addExit(Altar, 2);//north
         TreasureStashByTheAltar.addExit(HiddenTomb, 5);//down
+        TreasureStashByTheAltar.setIsLocked(lockStatus);
         TreasureStashByTheAltar.addNPC("TATSUYA", new Tatsuya());//helps find hidden tomb
         TreasureStashByTheAltar.addItem("PARCHMENT", new Parchment());
         //Hidden Tomb
         HiddenTomb.addExit(TreasureStashByTheAltar, 4);//up
-        HiddenTomb.addItem("ANCIENTAMULET", new AncientAmulet());
         HiddenTomb.setIsLocked(true);//requires looking at parchment to unlock
         HiddenTomb.addItem("SARCOPHAGUS", new Sarcophagus());
         HiddenTomb.addNPC("GRIMR", new Grimr());//opens sarcophagus
@@ -88,59 +91,55 @@ public class World {
         Library.addNPC("FALKOR", new Falkor());
         //Dragon Chamber
         DragonsChamber.addExit(Antechamber, 4);//up
-        DragonsChamber.addNPC("CHAINED DRAGON", new ChainedDragon());
+        DragonsChamber.addNPC("CHAINEDDRAGON", new ChainedDragon());
 
         return OutsideThePyramid;//Start game in exterior
     }
 
-    public static void UpdateRoomDesc(){
-        if (Game.findInventoryItem("CRYSTALCASE")!=null){//update text minus crystal case
-            Game.location.setRoomDesc("Entrance", "The dusty interior of the Pyramid, lit by torchlight and thin rays of sunlight, stands solemnly around Myra. "+
-            "The central pedestal, now without its object of display, is oddly lonely. "+
-            "There sit three doorways, each with smaller stone doors blocking the way. "+
-            "Straight ahead lies a cracked door, through a small gap Myra can see what appear to be stairs descending further into the darkness of the pyramid. "+
-            "At the right and left two undamaged doors stand strong, twins except for how the right has a small keyhole in its surface. "+
-            "East lies the Exit. North lies the Pit. South lies the Strange Room. Down lies the Center of the Temple.");
+    public static void Ending(){
+        if (Game.canWin = true && Game.ending2 == false && Game.location.getName().equals("Outside the Pyramid")){//ending 1
+            Game.location.setRoomDesc("Outside the Pyramid", "Myra and her friends step out into the waning sunlight. "+
+            "The dunes, long ago awash with life, are silent for a moment. "+
+            "Orange stains the scenery, the dying warmth of the way only just beginning to lose to the night's chill."+
+            "Myra, Sigurd, Anarkan, Falkor, Tatsuya, and Grimr are forever changed by their discovery. "+
+            "Never again will they be contented by thoughts of returning to normalcy, to the lives they lived before they struck out on adventure. "+
+            "Myra wonders, fleetingly, why it must be her? Then she wonders if everything has been leading her down this path. Her mother's death. "+
+            "Her meeting Sigurd the way she did. Even her connection to the Old Order. Was it all to prepare her for her destiny? "+
+            "Or, maybe, was it to shape her into the kind of person that would leave all she knew behind for the good of everyone else? "+
+            "She looks at her friends, and sees... Her friends. How can they be anything else? "+
+            "How can they be Dragon-Hearted, scared as they are?"+
+            "\n..."+
+            "But... Didn't they say that courage is not the abscence of fear, but the will to move on despite it?"+
+            "\n..."+
+            "Is she that brave?"+
+            "\n..."+
+            "Maybe it's okay, if she doesn't know. If none of them do. Because she knows that they'll never stop fighting for the chance for it to be true."+
+            "They have too much to lose to give up now.");
+            Game.print("Congradulations! You've Won Dragon's Curse: Find the Dragon-Hearted! \n Thank you for playing my game, and I hope you enjoyed it!");
         }
-        if (Game.location.getName().equals("Entrance")){//if location entrance, used to update what doors are open
-            if (Game.location.getExit(3).checkIsLocked()==false && Game.findInventoryItem("CRYSTALCASE")!=null){//if pit unlocked and has taken crystal case
-                Game.location.setRoomDesc("Entrance", "The dusty interior of the Pyramid, lit by torchlight and thin rays of sunlight, "+
-                "stands solemnly around Myra. The central pedestal, now without its object of display, is oddly lonely. "+
-                "There sit three doorways, only one still blocked by its door, cracked enough to reveal stairs descending into inky darkness. "+
-                "The near-twin doors are out of view, flush with the tops of their doorways. "+
-                "East lies the Exit. North lies the Pit. South lies the Strange Room. Down lies the Center of the Temple.");
-            }//below is if all doors are open
-            else if(Game.location.getExit(3).checkIsLocked()==false && Game.findInventoryItem("CRYSTALCASE")!=null && Room.WorldExplored.containsKey("Central Chamber")){
-                Game.location.setRoomDesc("Entrance", "The dusty interior of the Pyramid, lit by torchlight and thin rays of sunlight, "+
-                "stands solemnly around Myra. The central pedestal, now without its object of display, is oddly lonely. "+
-                "There sit three doorways, all open. To the west stairs descending into inky darkness. "+
-                "The near-twin doors are out of view, flush with the tops of their doorways. "+
-                "East lies the Exit. North lies the Pit. South lies the Strange Room. Down lies the Centeral Chamber.");
-            }
-
-
-            if (Game.canWin==true && Game.location.getName().equals("Outside the Pyramid")){//ending 1
-                Game.location.setRoomDesc("Outside the Pyramid", "Myra and her friends step out into the waning sunlight. "+
-                "The dunes, long ago awash with life, are silent for a moment. "+
-                "Orange stains the scenery, the dying warmth of the way only just beginning to lose to the night's chill."+
-                "Myra, Sigurd, Anarakan, Falkor, Tatsuya, and Grimr are forever changed by their discovery. "+
-                "Never again will they be contented by thoughts of returning to normalcy, to the lives they lived before they struck out on adventure. "+
-                "Myra wonders, fleetingly, why it must be her? Then she wonders if everything has been leading her down this path. Her mother's death. "+
-                "Her meeting Sigurd the way she did. Even her connection to the Old Order. Was it all to prepare her for her destiny? "+
-                "Or, maybe, was it to shape her into the kind of person that would leave all she knew behind for the good of everyone else? "+
-                "She looks at her friends, and sees... Her friends. How can they be anything else? "+
-                "How can they be Dragon-Hearted, scared as they are?"+
-                "\n..."+
-                "But... Didn't they say that courage is not the abscence of fear, but the will to move on despite it?"+
-                "\n..."+
-                "Is she that brave?"+
-                "\n..."+
-                "Maybe it's okay, if she doesn't know. If none of them do. Because she knows that they'll never stop fighting for the chance for it to be true."+
-                "They have too much to lose to give up now.");
-                Game.print("Congradulations! You've Won Dragon's Curse: Find the Dragon-Hearted! \n Thank you for playing my game, and I hope you enjoyed it!");
-            }
+        else if(Game.canWin == true && Game.ending2 == true && Game.location.getName().equals("Outside the Pyramid")){
+            Game.location.setRoomDesc("Outside the Pyramid", "Myra and her friends step out into the waning sunlight. "+
+            "The dunes, long ago awash with life, are silent for a moment. "+
+            "Orange stains the scenery, the dying warmth of the way only just beginning to lose to the night's chill."+
+            "Myra, Sigurd, Anarkan, Falkor, Tatsuya, and Grimr are forever changed by their discovery. "+
+            "Never again will they be contented by thoughts of returning to normalcy, to the lives they lived before they struck out on adventure. "+
+            "\n...Only, did they all really dream of that? Could they? Myra looks at Grimr, the small carved animal tied by a thin leather cord to their belt."+
+            "All is not yet resolved. There are secrets weighing heavily upon them even with the great truth of their purpose unveiled. "+
+            "Myra wonders, fleetingly, why it must be her? Then she wonders if everything has been leading her down this path. Her mother's death. "+
+            "Her meeting Sigurd the way she did. Even her connection to the Old Order. Was it all to prepare her for her destiny? "+
+            "Or, maybe, was it to shape her into the kind of person that would leave all she knew behind for the good of everyone else? "+
+            "She looks at her friends, and sees... Her friends. How can they be anything else? "+
+            "How can they be Dragon-Hearted, scared as they are?"+
+            "\n..."+
+            "But... Isn't it said that courage is not the abscence of fear, but the will to move on despite it?"+
+            "\n..."+
+            "Is she that brave?"+
+            "\n..."+
+            "Maybe it's okay, if she doesn't know. If none of them do. Because she knows that they'll never stop fighting for the chance for it to be true."+
+            "They have too much to lose to give up now, and their vows to one another promise deeper loyalty still.");
         }
     }
+    
     // //testing main for lab 2
     // public static void main (String [] args){
     //     Room CurrentRoom = buildWorld();

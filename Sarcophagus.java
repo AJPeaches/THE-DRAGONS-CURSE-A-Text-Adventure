@@ -2,7 +2,7 @@ package TextAdventure;
 
 public class Sarcophagus extends Item{
 
-    protected boolean lookedAtSarc;
+    protected static boolean lookedAtSarc;
     
     public Sarcophagus(){
         super("SARCOPHAGUS", true);

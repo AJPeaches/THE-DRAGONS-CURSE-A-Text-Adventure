@@ -1,8 +1,9 @@
 package TextAdventure;
 
+import java.io.Serializable;
 import java.util.HashMap;
 
-public class Room { //define room class variables
+public class Room implements Serializable{ //define room class variables
     private String name;//room name
     private Room directions [];//Directions array 
     private boolean isLocked;

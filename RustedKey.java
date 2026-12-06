@@ -28,6 +28,7 @@ public class RustedKey extends Item {
                 Game.location.setRoomDesc("Entrance", "");
                 Game.inventory.remove(Game.findInventoryItem("RUSTEDKEY"));
                 Game.inventory.add(new BrokenKey());
+                Anarkan.hasBKey = true;
             }
         }
     }

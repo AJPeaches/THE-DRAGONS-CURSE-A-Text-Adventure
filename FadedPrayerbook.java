@@ -10,7 +10,7 @@ public class FadedPrayerbook extends Item {
     }
 
     @Override 
-    public void read(){
+    public void useItem(){
         if (Game.location.getName().equals("Dragon's Chamber")){
             if (AncientAmulet.usedAmulet == true && usedBook == false){
                 Game.print("Myra reads out the incomplete prayer to the Chained Dragon... its rampaging head falters, and awaits the conclusion of the prayer!");

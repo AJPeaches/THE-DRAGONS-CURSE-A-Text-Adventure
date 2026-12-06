@@ -1,58 +1,59 @@
-1. Go West to Entrance
-2. Take CRYSTALCASE
-3. Go South to Strange Room
-4. Open CRYSTALCASE
-5. Talk to Sigurd--gives riddle(optional)
-6. Use BLUECRYSTAL
-7. Go North to Sealed Chamber
-8. Take RUSTEDKEY
-9. Go South to Strange Room
-10. Go South to Entrance
-11. Use RUSTEDKEY--Automatically gets BROKENKEY
-12. Go Down to Central Chamber
-13. Go North to Thorny Hall
-14. Talk to Anarakan
-15. Go South to Central Chamber
-16. Go South to Altar
-17. Give Anarakan BROKENKEY--Automatically gets MISSHAPENKEY
-18. Go South to Treasure Stash by the Altar
-19. Talk to Tatsuya(optional)--hint to look at PARCHMENT
-20. Look at PARCHMENT
-21. Go Down to Hidden Tomb
-22. Look at SARCOPHAGUS
-23. Talk to Grimr--gives ANCIENTAMULET
-24. Go Up to Treasure Stash by the Altar
-25. Go North to Altar
-26. Go North to Central Chamber
-27. Go North to the Thorned Hall
-28. Talk to Anarakan
-29. Go North to the Thorn's Ward
-30. Take TARNISHEDKEY
-31. Go South to the Thorned Hall
-32. Go South to the Central Chamber
-33. Go Down to the AnteChamber.
-34. Go North to the Decorated Hall
-35. Use TARNISHEDKEY
-36. Go North to Library
-37. Talk to Falkor--gives FADEDPRAYERBOOK
-38. Go South to Decorated Hall
-39. Go South to Antechamber
-40. Go Down to Dragon's Chamber
-41. Use ANCIENTAMULET
-42. Use FADEDPRAYERBOOK
-43. Talk to ChainedDragon--I am hope, Dragon-hearted line of conversation
-44. Go Up to Antechamber
-45. Go Up to Central Chamber
-46. Go Up to Entrance
-47. Go North to The Pit(optional)
-48. Use DRAGONSBLESSING(optional)
-49. Use MISSHAPENKEY(optional)
-50. Go North to Treasure Stash Beyond the Pit(optional)
-51. Take CARVEDHORSE(optional)
-60. Give CARVEDHORSE to Grimr(optional)
-61. Go South to The Pit(optional)
-62. Use DRAGONSBLESSING(optional)
-63. Go South to Entrance
-64. Go East to Exit(Win if 'defeated' Dragon)
+Go West to Entrance
+Take CRYSTALCASE
+Go South to Strange Room
+Open CRYSTALCASE
+Talk to Sigurd--gives riddle(optional)
+Use BLUECRYSTAL
+Go South to Sealed Chamber
+Take RUSTEDKEY
+Go North to Strange Room
+Go North to Entrance
+Use RUSTEDKEY--Automatically gets BROKENKEY
+Go Down to Central Chamber
+Go North to Thorny Hall
+Talk to Anarkan
+Go South to Central Chamber
+Go South to Altar
+Talk to Anarkan
+Give Anarkan BROKENKEY--Automatically gets MISSHAPENKEY
+Go South to Treasure Stash by the Altar
+Talk to Tatsuya(optional)--hint to look at PARCHMENT
+Look at PARCHMENT
+Go Down to Hidden Tomb
+Look at SARCOPHAGUS
+Talk to Grimr--gives ANCIENTAMULET
+Go Up to Treasure Stash by the Altar
+Go North to Altar
+Go North to Central Chamber
+Go North to the Thorned Hall
+Talk to Anarkan
+Go North to the Thorn's Ward
+Take TARNISHEDKEY
+Go South to the Thorned Hall
+Go South to the Central Chamber
+Go Down to the AnteChamber.
+Go North to the Decorated Hall
+Use TARNISHEDKEY
+Go North to Library
+Talk to Falkor--gives FADEDPRAYERBOOK
+Go South to Decorated Hall
+Go South to Antechamber
+Go Down to Dragon's Chamber
+Use ANCIENTAMULET
+Use FADEDPRAYERBOOK
+Talk to ChainedDragon--I am hope, Dragon-hearted line of conversation
+Go Up to Antechamber
+Go Up to Central Chamber
+Go Up to Entrance
+Go North to The Pit(optional)
+Use DRAGONSBLESSING(optional)
+Use MISSHAPENKEY(optional)
+Go North to Treasure Stash Beyond the Pit(optional)
+Take CARVEDHORSE(optional)
+Give CARVEDHORSE to Grimr(optional)
+Go South to The Pit(optional)
+Use DRAGONSBLESSING(optional)
+Go South to Entrance
+Go East to Exit(Win if 'defeated' Dragon)
 
 

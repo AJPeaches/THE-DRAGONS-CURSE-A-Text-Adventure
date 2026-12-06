@@ -21,13 +21,14 @@ public class Game {
                 "division and strife, they who can show the world that hate can never triumph over HOPE! \n" + //
                 "And so, MYRA and SIGURD struck out in search of the legendary DRAGON-HEARTED: The Whisperer, Reflection of Order; The Guardian, Right Hand of Night; The Blood Mage, Ember of Revolution; " + //
                 "The Knight, Thunder of Justice; The Ronin, Seaswept Warrior of the East; and The Drifter, Wanderer of the Barrens. \n" + //
-                "On their journey to find the DRAGON-HEARTED, MYRA and SIGURD found friends in ANARAKAN, leader of the Fiery Peaks and a skilled mage; in FALKOR, knight of the fallen Princess Bryndis; in TATSUYA, a samurai of the distant Isle of Eternal Blossom; \n" + //
+                "On their journey to find the DRAGON-HEARTED, MYRA and SIGURD found friends in ANARKAN, leader of the Fiery Peaks and a skilled mage; in FALKOR, knight of the fallen Princess Bryndis; in TATSUYA, a samurai of the distant Isle of Eternal Blossom; \n" + //
                 "and, after a brief duel, in GRIMR, a skilled--but reformed--thief and hunter. Together, the six have done their best to fill in for the still-absent DRAGON-HEARTED as they continue their search. \n" + //
                 "It is this search that brings the party to the Pyramid, following multiple encounters with the sowers of the Curse and an inadvertent hint from the one they call THE ORIGIN.";
     protected static Room location = World.buildWorld();
     protected static ArrayList <Item> inventory = new ArrayList<Item>();//player inventory list
     protected static GameGUI gui;
     public static boolean canWin = false;
+    public static boolean ending2 = false;
     
     static Scanner input = new Scanner(System.in);
 
@@ -144,7 +145,6 @@ public class Game {
                 addToInventory(name);
                 Game.print("Myra takes the "+name+"!");//
                 location.removeItem(name);
-                World.UpdateRoomDesc();
             }
             else if (location.getRoomItem(name).isHeavy() == true){
                 Game.print("Myra cannot lift the "+name+"!");
@@ -250,6 +250,7 @@ public class Game {
     //Run game method
     @SuppressWarnings("static-access")
     public static void runGame(String c){
+        World.Ending();
         String [] fullCommand;
         fullCommand = c
             .toUpperCase()
@@ -307,7 +308,7 @@ public class Game {
                         location.getRoomItem(fullCommand[1]).look();
                     }
                     else {
-                        Game.print("Myra looks at "+fullCommand[1]+" but doesn't see anything else of note.");
+                        Game.print("Myra looks at "+fullCommand[1]+" but doesn't see anything of note.");
                     }
                     break;
                 case "OPEN":
