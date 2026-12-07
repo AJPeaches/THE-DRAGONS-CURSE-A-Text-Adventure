@@ -64,7 +64,7 @@ public class World {
         DesertLilysCage.setIsLocked(true);//requires fire spell to unlock, thorns block way.
         //Altar
         Altar.addExit(CentralChamber, 2);//north
-        Altar.addExit(TreasureStashBeyondThePit, 3);//south
+        Altar.addExit(TreasureStashByTheAltar, 3);//south
         Altar.addItem("CANDLE", new Item("CANDLE", true));//Melted onto altar
         //Treasure Room 2
         TreasureStashByTheAltar.addExit(Altar, 2);//north

@@ -40,7 +40,7 @@ Delicate deep blue crystal faceted into a narrow diamond.
 Turned in the hand it’s hue is reminiscent more of a distant sea, waves churning just below the surface.
 #
 ANCIENTAMULET
-Once clutched by a long dead priestess of the Old Order. 
+Once clutched by a long entombed priestess of the Old Order. 
 Its central gem is faded and cracked, but seems to have brilliant in the time of the priestess.
 #
 FADEDPRAYERBOOK
@@ -69,7 +69,7 @@ Calling through the wall?
 CANDLE
 A candle, stuck to the altar with melted wax, burns evermore. Actually, that's not a metaphor, is it? 
 Now that Myra is paying more attention to it, she realizes she can feel a slight... enchantment to it. 
-Perhaps Anarakan would have something to say about it?
+Perhaps Anarkan would have something to say about it?
 #
 SARCOPHAGUS
 Crouching, but not touching the stone coffin, Myra takes a good look at the sarcophagus. ... The carved 
@@ -80,7 +80,7 @@ and this room. Grimr has to know more than they are letting on.
 #
 BRIARS
 The overly-vital vines, thick with water and overgrown with wicked thorns, are impassable. Perhaps, with the combined effort 
-of both Myra and Anarakan, they can be conquered?
+of both Myra and Anarkan, they can be conquered?
 #
 PEDESTAL
 The pedestal, far too heavy to move for Myra, even with the help of Sigurd or Falkor, is softened at the edges of the facets. 

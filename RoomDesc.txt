@@ -35,14 +35,15 @@ Strangely grand. The stone door is nothing special, save the small, kite-shaped 
 Above the door is carved... something. 
 Only, Myra cannot read it! She'd like to think she isn't that short, but from her vantage point the 
 scrawl is illegible. Perhaps if she had a way to raise that vantage point? 
+Sigurd stands by the door to the Entrance, arms crossed and a calculating look in his eyes. 
 North lies the Entrance. 
 South lies the Sealed Room. 
 #
 Sealed Chamber
 The door grinds open, revealing a small room with an overturned shelf. 
 Cobwebs catch on Falkor's armor and they grumble, trying to wipe off the silk. 
-On the stone floor a small, rusted key catches Myra's eye.
-North lies the Strange Room.
+On the stone floor a small, rusted key catches Myra's eye. 
+North lies the Strange Room. 
 #
 Central Chamber
 A large circular chamber sits at what seems to be the center of the temple. 
@@ -51,17 +52,18 @@ Straight ahead more stairs lower into the choking darkness.
 At the left an intricately carved doorway wraps around a simple door, small roots poking from the small gaps under the stone door. 
 Up the stairs lies the Entrance. 
 North lies the Thorned Hall. 
-South lies the Altar.
-Down the Stairs lies the Antechamber.
+South lies the Altar. 
+Down the Stairs lies the Antechamber. 
 #
 Thorned Hall
 Gnarled vines curl throughout the winding hall, blocking forward progression. 
-Just visible beyond the briars sits a door. But despite the astounding awe this hall should envigor, Myra can sense a presence coming from the brambles--an enchantment of some sort. 
+Just visible beyond the briars sits a door. But despite the astounding awe this hall should envigor, Myra can sense a presence coming from the brambles--
+an enchantment of some sort. 
+Anarkan stands against the wall near the entrance of the hall, looking at the briars. 
 South is the Central Chamber. 
 North is the Thorns' Ward.
 #
 Desert Lily's Cage
-
 Saved by the flame, a pure white lily awaits in a fine silver cage. 
 Hung by fraying twine on one of the thin bars is a silver, tarnished key. 
 South is the Thorned Hall. 
@@ -70,7 +72,7 @@ Altar
 The first thing that catches Myra's attention is the flickering of candlelight. 
 An altar to some forgotten God decays beneath centuries, if not millennia, of dust. 
 There is the gentle scent of beeswax and something bright, sweet, almost herbal. Scented candles? 
-South, through an open door, is the glint of gold.
+South, through an open door, is the glint of gold. 
 South lies the Treasure Stash by the Altar. 
 North lies Central Chamber.
 #
@@ -78,6 +80,7 @@ Treasure Stash by the Altar
 Glittering gold coins; runes and long lost tales on finely aged parchment; bangles encrusted with precious stones and imported shells: 
 the valuables of an ancient society, left to be erroded by the sands of time like all treasure. 
 None remain that would miss these treasures... Perhaps something small, for the road? 
+Tatsuya reads off a loose piece of parchment, glancing between his sheet and the ones plastered on the wall. 
 North lies the Altar.
 #
 Decorated Hall
@@ -92,7 +95,7 @@ Shelves upon shelves of leather tomes and trinkets and... there is the sound of 
 Myra looks up, and watches a drop of water plunk onto the stone floor. Another, one of the shelves. 
 Myra looks at Falkor, watching as they cross the room an pull one of the books from the shelf. They open it. 
 Part of the page peels off and splats to the floor with a wet thump. 
-It looks like Falkor might have something to 'say'.
+It looks like Falkor might have a plan.
 South lies the Decorated Hall.
 #
 Antechamber
@@ -105,6 +108,7 @@ North lies the Decorated Hall.
 Hidden Tomb
 A single stone sarcophagus sits in the tiny nook. Thick films of dust and veils of spider silk cover the surface of the sarcophagus. 
 The stone is rough where it isn't detailed or smoothed over by dust. Myra wants to admire it, to see the work that went into such a hidden burial place. 
+Grimr stands at her side, hands at their chest as if to restrain themself from reaching out to touch the sarcophagus. 
 Back up the stairs lies the Treasure Stash by the Altar.
 #
 Dragon's Chamber
