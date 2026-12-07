@@ -86,8 +86,8 @@ North lies the Altar.
 Decorated Hall
 The first thing Myra notices is the muted glitter of polished tiles in flowering patterns on the walls, on the floor, even on the ceiling. 
 Teal, deep blue, pale green, and gold-flecked marble, grouted with gold dust. Its grandious and beautiful.  
-North is the Library.
-South is the Antechamber.
+North is the Library. 
+South is the Antechamber. 
 #
 Library
 The smell of ancient books and mildew saturates the towering hall. 
@@ -95,15 +95,15 @@ Shelves upon shelves of leather tomes and trinkets and... there is the sound of 
 Myra looks up, and watches a drop of water plunk onto the stone floor. Another, one of the shelves. 
 Myra looks at Falkor, watching as they cross the room an pull one of the books from the shelf. They open it. 
 Part of the page peels off and splats to the floor with a wet thump. 
-It looks like Falkor might have a plan.
-South lies the Decorated Hall.
+It looks like Falkor might have a plan. 
+South lies the Decorated Hall. 
 #
 Antechamber
 Beyond the door, straight ahead, eminates the unmistakeable presence of a dragon. Only, the feeling is different. Myra is familiar with that awe, the reverence, the... joy, of beholding the divine. 
 She knows it well. And she known the pleasure of the Dragons--of looking down at the little things they care for and are cared for by--and seeing them happy to see you. Mutual happiness born of mutual connection. 
 This feeling, buried beneath the sands, is... 
 Well, Myra gets the feeling that she should be as prepared as possible before continuing deeper into the Pyramid. 
-North lies the Decorated Hall.
+North lies the Decorated Hall. 
 #
 Hidden Tomb
 A single stone sarcophagus sits in the tiny nook. Thick films of dust and veils of spider silk cover the surface of the sarcophagus. 

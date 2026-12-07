@@ -128,7 +128,7 @@ public class GameGUI {
     }
     
     public void updateGameText(String text) {
-        //outputArea.setText(""); // Clear previous output
+        outputArea.setText(""); // Clear previous output
         roomDescArea.setText(""); // Clear previous room description
         RoomLabel.setText("Location: " + Game.getLocation().getName());
         roomDescArea.setText(Game.getLocation().getDesc());

@@ -14,6 +14,9 @@ public class Parchment extends Item {
         if (Game.location.getName().equals("Treasure Stash by the Altar"))
         Game.print(getItemDesc());
         Game.location.getExit(5).setIsLocked(false);
+        Game.location.setRoomDesc("Treasure Stash by the Altar", "Glittering gold coins; runes and long lost tales on finely aged parchment; bangles encrusted with precious stones and imported shells: " + //
+                        "the valuables of an ancient society, left to be erroded by the sands of time like all treasure. " + //
+                        "None remain that would miss these treasures... Perhaps something small, for the road? \nNorth lies the Altar.\nDown lies the Hidden Tomb.");
         this.setItemDesc("Ancient parchment piled neatly by Tatsuya. "+
         "Myra still can't read the script, but she squats down to admire the characters anyway.");
     }

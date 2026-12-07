@@ -162,9 +162,9 @@ public class Game {
             }
             else {
                 for (int i = 0; i < inventory.size(); i++){
-                    inv += inventory.get(i).getItemName();//get name per index, so names in order of pick up
+                    inv += inventory.get(i).toString();//get name per index, so names in order of pick up
                     if (i != inventory.size()-1){
-                        inv += ", ";
+                        inv += "\n";
                     }
                 }
             }

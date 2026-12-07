@@ -58,6 +58,10 @@ public class Grimr extends NPC{
                     say("...If what I think still lies at the bottom of this place, you'll need this.");
                     Game.print("Grimr, tenderly, unwraps the priestess's fingers from the amulet. Then they hand it to her.");
                     Game.inventory.add(new AncientAmulet());
+                    Game.location.setRoomDesc("Hidden Tomb", "A single stone sarcophagus sits in the tiny nook. Thick films of dust and veils of spider silk cover the surface of the sarcophagus, off to the side where Grimr had laid it to rest after opening it." + //
+                        "The priestess within stares up at the ceiling with covered eyes, her hand curled around nothing. " + //
+                        "Grimr stands at her side, hands at the lip of the Sarcophagus. \n" + //
+                        "Back up the stairs lies the Treasure Stash by the Altar.");
                     convoNumber = 1;
                     NPC Grimr = Game.location.removeNPC("GRIMR");
                     Room.WorldExplored.get("Treasure Stash Beyond the Pit").addNPC("GRIMR", Grimr);

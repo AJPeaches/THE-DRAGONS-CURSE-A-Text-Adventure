@@ -28,7 +28,12 @@ public class RustedKey extends Item {
                 Game.print("Sigurd eyes the stone door--now flush with the top of the doorway--as if it might fall back down. "+
                 "Falkor scoops of the piece of the broken key and silently hands them to Myra. She thanks them.");
                 Game.location.getExit(2).setIsLocked(false);
-                Game.location.setRoomDesc("Entrance", "");
+                Game.location.setRoomDesc("Entrance", "In the center of the room sits a pedestal, lonely without its object of display. There sit three doorways, all open to Myra's prying eyes. " + //
+                                        "Straight ahead stairs descend further into the darkness of the pyramid. \n" + //
+                                        "East lies the Exit. \n" + //
+                                        "North lies the Pit. \n" + //
+                                        "South lies the Strange Room. \n" + //
+                                        "Down lies the Center of the Temple.");
                 Game.inventory.remove(Game.findInventoryItem("RUSTEDKEY"));
                 Game.inventory.add(new BrokenKey());
                 Anarkan.hasBKey = true;
