@@ -173,6 +173,7 @@ public class Anarkan extends NPC {
                         "The only hint of greenery lies in the Desert Lily's Cage--bright silver and moon white.\n"+ 
                         "North is the Desert Lily's Cage. \nSouth is the Central Chamber.");
                     Game.location.removeNPC("ANARKAN");
+                    Game.location.removeItem("BRIARS");
                     break;
                 case 2:
                     Game.print("Anarkan nods, leaning against the wall and closing her eyes as if in meditation.");

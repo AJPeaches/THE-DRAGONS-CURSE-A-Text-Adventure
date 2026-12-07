@@ -4,7 +4,8 @@ public class BlueCrystal extends Item{
     private boolean usedCrystal;
 
     public BlueCrystal(){
-        super("BLUECRYSTAL", false);
+        super("BLUECRYSTAL", "Delicate deep blue crystal faceted into a narrow diamond. " + //
+                        "Turned in the hand it’s hue is reminiscent more of a distant sea, waves churning just below the surface. ", false);
         usedCrystal = false;
     }
 

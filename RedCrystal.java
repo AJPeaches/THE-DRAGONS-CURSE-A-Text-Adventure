@@ -5,7 +5,8 @@ public class RedCrystal extends Item {
     private boolean usedCrystal;
 
     public RedCrystal(){
-        super("REDCRYSTAL", false);
+        super("REDCRYSTAL", "Delicate red crystal faceted into a narrow diamond. " + //
+                        "Light catches oddly within its core, giving the illusion of a burning flame.", false);
         usedCrystal = false;
     }
 

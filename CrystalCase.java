@@ -4,7 +4,7 @@ public class CrystalCase extends Item{
     private boolean openedCase;
 
     public CrystalCase(){
-        super("CRYSTALCASE", false);
+        super("CRYSTALCASE", "A thin case, decorated at the corners with filigree vines. Locked only by a small latch.", false);
         openedCase = false;
     }
 

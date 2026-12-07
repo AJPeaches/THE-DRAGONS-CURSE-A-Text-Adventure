@@ -5,7 +5,8 @@ public class MisshapenKey extends Item{
     protected boolean usedMissKey;
     
     public MisshapenKey(){
-        super("MISSHAPENKEY", false);
+        super("MISSHAPENKEY", "The rusted, then broken key, now reforged! The shaft is a little uneven, " + //
+                        "the bow a little warped. Shows character! It should still work just fine.", false);
         usedMissKey = false;
     }
 

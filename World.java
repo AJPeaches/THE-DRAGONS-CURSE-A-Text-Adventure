@@ -23,13 +23,16 @@ public class World {
         
         //Exterior
         OutsideThePyramid.addExit(Entrance, 1);//west
-        OutsideThePyramid.addItem("DOORS", new Item ("DOORS", true));
+        OutsideThePyramid.addItem("DOORS", new Item ("DOORS", "Erroded by time and sand, the grand stone doors of the pyramid--the Forsaken Catacombs, Grimr mumbles--" + //
+                        "loom. What a sight they must have been in their prime...", true));
         //Entrance
         Entrance.addExit(OutsideThePyramid, 0);//east
         Entrance.addExit(CentralChamber, 5);//down
         Entrance.addExit(ThePit, 2);//north
         Entrance.addExit(StrangeRoom, 3);//south
-        Entrance.addItem("PEDESTAL", new Item("PEDESTAL", true));
+        Entrance.addItem("PEDESTAL", new Item("PEDESTAL", "The pedestal, far too heavy to move for Myra, even with the help of Sigurd or Falkor, is softened at the edges of the facets. " + //
+                        "Lotuses and lilypads carved and faintly colored by flaking paint. Though the choice in plants stood out to her, " + //
+                        "perhaps it was more an admiration of distant waterlife? After all, there could be no lotus in the barren deserts. ", true));
         Entrance.addItem("CRYSTALCASE", new CrystalCase());
         //Crystal Puzzle
         StrangeRoom.addExit(Entrance, 2);//north
@@ -37,7 +40,7 @@ public class World {
         StrangeRoom.addNPC("SIGURD", new Sigurd());
         //Sealed Room
         SealedChamber.addExit(StrangeRoom, 2);
-        SealedChamber.addItem("SHELF", new Item("SHELF", true));
+        SealedChamber.addItem("SHELF", new Item("SHELF", "An overturned shelf, cobwebbed and dusty. From what little of its surviving contents can be discerned, perhaps it once held perserved plants--glass shards litter the floor. ", true));
         SealedChamber.addItem("RUSTEDKEY", new RustedKey());//unlocks pit, changes to broken key on use.
         SealedChamber.setIsLocked(true);//requires blue crystal
         //Pit
@@ -46,7 +49,8 @@ public class World {
         ThePit.setIsLocked(true);//requires RUSTEDKEY to unlock
         //Treasure Room 1
         TreasureStashBeyondThePit.addExit(ThePit, 3);//south
-        TreasureStashBeyondThePit.addItem("CARVEDHORSE", new Item("CARVEDHORSE", false));
+        TreasureStashBeyondThePit.addItem("CARVEDHORSE", new Item("CARVEDHORSE", "A fist-sized toy horse, wittled from wood. The shapes of the horse are rough, as if hewn by inexperienced hands. "+
+                        "The mane is particularly geometric. But there is not a sharp edge to the creature--worn down by some mix of hands and time.", false));
         TreasureStashBeyondThePit.setIsLocked(true);//requires dragon's blessing to cross pit & misshapen key to open door
         //Temple Center
         CentralChamber.addExit(Entrance, 4);//up
@@ -56,7 +60,8 @@ public class World {
         //Thorn Hall
         ThornHall.addExit(CentralChamber, 3);//south
         ThornHall.addExit(DesertLilysCage, 2);//north
-        ThornHall.addItem("BRIARS", new Item("BRIARS", true));
+        ThornHall.addItem("BRIARS", new Item("BRIARS", "The overly-vital vines, thick with water and overgrown with wicked thorns, are impassable. Perhaps, with the combined effort " + //
+                        "of both Myra and Anarkan, they can be conquered?",true));
         ThornHall.addNPC("ANARKAN", new Anarkan());//tries to burn vines, leave and come back after fixing key
         //Lily Room
         DesertLilysCage.addExit(ThornHall, 3);//south
@@ -65,7 +70,9 @@ public class World {
         //Altar
         Altar.addExit(CentralChamber, 2);//north
         Altar.addExit(TreasureStashByTheAltar, 3);//south
-        Altar.addItem("CANDLE", new Item("CANDLE", true));//Melted onto altar
+        Altar.addItem("CANDLE", new Item("CANDLE","A candle, stuck to the altar with melted wax, burns evermore. Actually, that's not a metaphor, is it? " + //
+                        "Now that Myra is paying more attention to it, she realizes she can feel a slight... enchantment to it. \n" + //
+                        "Perhaps Anarkan would have something to say about it?", true));//Melted onto altar
         //Treasure Room 2
         TreasureStashByTheAltar.addExit(Altar, 2);//north
         TreasureStashByTheAltar.addExit(HiddenTomb, 5);//down
@@ -99,44 +106,45 @@ public class World {
     public static void Ending(){
         if (Game.canWin = true && Game.ending2 == false && Game.location.getName().equals("Outside the Pyramid")){//ending 1
             Game.location.setRoomDesc("Outside the Pyramid", "Myra and her friends step out into the waning sunlight. "+
-            "The dunes, long ago awash with life, are silent for a moment. "+
-            "Orange stains the scenery, the dying warmth of the way only just beginning to lose to the night's chill."+
-            "Myra, Sigurd, Anarkan, Falkor, Tatsuya, and Grimr are forever changed by their discovery. "+
-            "Never again will they be contented by thoughts of returning to normalcy, to the lives they lived before they struck out on adventure. "+
-            "Myra wonders, fleetingly, why it must be her? Then she wonders if everything has been leading her down this path. Her mother's death. "+
-            "Her meeting Sigurd the way she did. Even her connection to the Old Order. Was it all to prepare her for her destiny? "+
-            "Or, maybe, was it to shape her into the kind of person that would leave all she knew behind for the good of everyone else? "+
-            "She looks at her friends, and sees... Her friends. How can they be anything else? "+
-            "How can they be Dragon-Hearted, scared as they are?"+
-            "\n..."+
-            "But... Didn't they say that courage is not the abscence of fear, but the will to move on despite it?"+
-            "\n..."+
-            "Is she that brave?"+
-            "\n..."+
-            "Maybe it's okay, if she doesn't know. If none of them do. Because she knows that they'll never stop fighting for the chance for it to be true."+
-            "They have too much to lose to give up now.");
+                "The dunes, long ago awash with life, are silent for a moment. "+
+                "Orange stains the scenery, the dying warmth of the way only just beginning to lose to the night's chill."+
+                "Myra, Sigurd, Anarkan, Falkor, Tatsuya, and Grimr are forever changed by their discovery. "+
+                "Never again will they be contented by thoughts of returning to normalcy, to the lives they lived before they struck out on adventure. "+
+                "Myra wonders, fleetingly, why it must be her? Then she wonders if everything has been leading her down this path. Her mother's death. "+
+                "Her meeting Sigurd the way she did. Even her connection to the Old Order. Was it all to prepare her for her destiny? "+
+                "Or, maybe, was it to shape her into the kind of person that would leave all she knew behind for the good of everyone else? "+
+                "She looks at her friends, and sees... Her friends. How can they be anything else? "+
+                "How can they be Dragon-Hearted, scared as they are?"+
+                "\n..."+
+                "But... Didn't they say that courage is not the abscence of fear, but the will to move on despite it?"+
+                "\n..."+
+                "Is she that brave?"+
+                "\n..."+
+                "Maybe it's okay, if she doesn't know. If none of them do. Because she knows that they'll never stop fighting for the chance for it to be true."+
+                "They have too much to lose to give up now.");
             Game.print("Congradulations! You've Won Dragon's Curse: Find the Dragon-Hearted! \n Thank you for playing my game, and I hope you enjoyed it!");
         }
         else if(Game.canWin == true && Game.ending2 == true && Game.location.getName().equals("Outside the Pyramid")){
             Game.location.setRoomDesc("Outside the Pyramid", "Myra and her friends step out into the waning sunlight. "+
-            "The dunes, long ago awash with life, are silent for a moment. "+
-            "Orange stains the scenery, the dying warmth of the way only just beginning to lose to the night's chill."+
-            "Myra, Sigurd, Anarkan, Falkor, Tatsuya, and Grimr are forever changed by their discovery. "+
-            "Never again will they be contented by thoughts of returning to normalcy, to the lives they lived before they struck out on adventure. "+
-            "\n...Only, did they all really dream of that? Could they? Myra looks at Grimr, the small carved animal tied by a thin leather cord to their belt."+
-            "All is not yet resolved. There are secrets weighing heavily upon them even with the great truth of their purpose unveiled. "+
-            "Myra wonders, fleetingly, why it must be her? Then she wonders if everything has been leading her down this path. Her mother's death. "+
-            "Her meeting Sigurd the way she did. Even her connection to the Old Order. Was it all to prepare her for her destiny? "+
-            "Or, maybe, was it to shape her into the kind of person that would leave all she knew behind for the good of everyone else? "+
-            "She looks at her friends, and sees... Her friends. How can they be anything else? "+
-            "How can they be Dragon-Hearted, scared as they are?"+
-            "\n..."+
-            "But... Isn't it said that courage is not the abscence of fear, but the will to move on despite it?"+
-            "\n..."+
-            "Is she that brave?"+
-            "\n..."+
-            "Maybe it's okay, if she doesn't know. If none of them do. Because she knows that they'll never stop fighting for the chance for it to be true."+
-            "They have too much to lose to give up now, and their vows to one another promise deeper loyalty still.");
+                "The dunes, long ago awash with life, are silent for a moment. "+
+                "Orange stains the scenery, the dying warmth of the way only just beginning to lose to the night's chill."+
+                "Myra, Sigurd, Anarkan, Falkor, Tatsuya, and Grimr are forever changed by their discovery. "+
+                "Never again will they be contented by thoughts of returning to normalcy, to the lives they lived before they struck out on adventure. "+
+                "\n...Only, did they all really dream of that? Could they? Myra looks at Grimr, the small carved animal tied by a thin leather cord to their belt."+
+                "All is not yet resolved. There are secrets weighing heavily upon them even with the great truth of their purpose unveiled. "+
+                "Myra wonders, fleetingly, why it must be her? Then she wonders if everything has been leading her down this path. Her mother's death. "+
+                "Her meeting Sigurd the way she did. Even her connection to the Old Order. Was it all to prepare her for her destiny? "+
+                "Or, maybe, was it to shape her into the kind of person that would leave all she knew behind for the good of everyone else? "+
+                "She looks at her friends, and sees... Her friends. How can they be anything else? "+
+                "How can they be Dragon-Hearted, scared as they are?"+
+                "\n..."+
+                "But... Isn't it said that courage is not the abscence of fear, but the will to move on despite it?"+
+                "\n..."+
+                "Is she that brave?"+
+                "\n..."+
+                "Maybe it's okay, if she doesn't know. If none of them do. Because she knows that they'll never stop fighting for the chance for it to be true."+
+                "They have too much to lose to give up now, and their vows to one another promise deeper loyalty still.");
+                Game.print("Congradulations! You've Won Dragon's Curse: Find the Dragon-Hearted! \n Thank you for playing my game, and I hope you enjoyed it!");
         }
     }
     

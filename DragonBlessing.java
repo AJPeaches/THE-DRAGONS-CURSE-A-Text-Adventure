@@ -5,7 +5,8 @@ public class DragonBlessing extends Item{
     protected static boolean usedBless;
 
     public DragonBlessing(){
-        super("DRAGONSBLESSING", false);
+        super("DRAGONSBLESSING", "Ephemeral, formless magic entrusted to the Dragon-Hearted by the Chained Dragon. " + //
+                        "Bends to the needs of its holder, and makes the air smell faintly of lotus. ", false);
         usedBless = false;
     }
 

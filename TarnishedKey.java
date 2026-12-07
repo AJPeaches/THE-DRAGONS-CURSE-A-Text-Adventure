@@ -3,7 +3,7 @@ package TextAdventure;
 public class TarnishedKey extends Item {
     private boolean usedTarnKey;
     public TarnishedKey(){
-        super("TARNISHEDKEY", false);
+        super("TARNISHEDKEY", "Silvery key, aged. The bow is hewn into rolling waves, or perhaps dunes.", false);
         usedTarnKey = false;
     }
 

@@ -3,7 +3,10 @@ package TextAdventure;
 public class RustedKey extends Item {
 
     public RustedKey(){
-        super("RUSTEDKEY", false);
+        super("RUSTEDKEY", "Found beyond the grasping thorns, " + //
+                        "hung on a cord of twine beside an impossible blossom. " + //
+                        "Eaten by rust, the shaft of the key has a thin crack running straight across " + //
+                        "it. Handle with care! ", false);
     }
 
     @Override

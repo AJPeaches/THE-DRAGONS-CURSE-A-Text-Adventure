@@ -5,7 +5,8 @@ public class AncientAmulet extends Item{
     protected static boolean usedAmulet;//allows for faded prayed to be used
     
     public AncientAmulet(){
-        super("ANCIENTAMULET", false);
+        super("ANCIENTAMULET", "Once clutched by a long entombed priestess of the Old Order. " + //
+            "Its central gem is faded and cracked, but seems to have brilliant in the time of the priestess.", false);
         usedAmulet = false;
     }
 
